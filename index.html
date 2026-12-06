@@ -15,8 +15,9 @@
   .pick b{font-family:Nunito,sans-serif;font-weight:900;font-size:22px}
   .pick p{margin:0 0 8px;color:var(--ink2);font-size:15px}
   .pick span{align-self:flex-start;font-size:13px;font-weight:800;border-radius:999px;padding:6px 14px;background:var(--ink);color:#fff}
-  .badge{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--lime);font-family:Nunito,sans-serif;font-weight:900;font-size:20px}
+  .badge{display:inline-grid;place-items:center;min-width:58px;padding:0 10px;height:58px;border-radius:18px;background:var(--lime);font-family:Nunito,sans-serif;font-weight:900;font-size:20px}
   .back{display:inline-block;margin-top:24px}
+  [hidden]{display:none !important}
   @media (max-width:700px){.pick{grid-template-columns:1fr}}
 </style>
 </head>
@@ -39,18 +40,20 @@
    VERSION SELECTOR
    - index.html             -> choose the version (region)
    - index.html?region=uk   -> choose the category for that region
-   Each category opens <dir>/index.html?region=<uk|usa> (content/en.js).
+   Each category opens <dir>/index.html?region=<uk|usa|apac> (content/en.js).
    ===================================================================== */
 var REGIONS = [
   { key: 'uk',  badge: 'UK', name: 'English', region: 'United Kingdom' },
-  { key: 'usa', badge: 'US', name: 'English', region: 'United States' }
+  { key: 'usa', badge: 'US', name: 'English', region: 'United States' },
+  { key: 'apac', badge: 'APAC', name: 'English', region: 'Asia-Pacific' }
 ];
 var CATS = [
-  { dir: 'Creative_Courses', icon: '🎨', name: 'Creative Courses',            courses: 'Video Creation · Sound Design · Pixel Art' },
-  { dir: 'Coding_Courses',   icon: '💻', name: 'Coding & Technology Courses', courses: 'Vibe Coding · Science via Minecraft' }
+  { dir: 'Creative_Courses', icon: '🎨', name: 'Creative Courses',            courses: 'Sound Design · Pixel Art' },
+  { dir: 'Coding_Courses',   icon: '💻', name: 'Coding & Technology Courses', courses: 'Vibe Coding' }
 ];
 var $ = function(id){ return document.getElementById(id); };
-var m = location.search.match(/[?&]region=(uk|usa)/i);
+var m = location.search.match(/[?&]region=(uk|usa|apac)/i);
+document.getElementById('pick').style.gridTemplateColumns = m ? '' : 'repeat(auto-fit,minmax(240px,1fr))';
 var r = m ? REGIONS.filter(function(x){ return x.key === m[1].toLowerCase(); })[0] : null;
 
 if (r) {

@@ -6,7 +6,7 @@
      HTML tags, emojis, links, file names and the numbers after  a:
      (index of the right answer, 0 = first).
    - Inside the texts, never use straight quotes or apostrophes: use ’ “ ” instead.
-   - VIDEOS: paste the links in m3.videos[].url (Google Drive /preview, YouTube /embed or an .mp4).
+   - VIDEOS: m2.videos[].url (Google Drive /preview links). Empty = “Video coming soon”.
    ===================================================================== */
 window.MT = {
 
@@ -16,7 +16,8 @@ window.MT = {
 
   regions: {
     uk:  { badge: "UK", name: "United Kingdom" },
-    usa: { badge: "US", name: "United States" }
+    usa: { badge: "US", name: "United States" },
+    apac: { badge: "APAC", name: "Asia-Pacific" }
   },
 
   ui: {
@@ -25,7 +26,7 @@ window.MT = {
     footer: "kodland · Mini-courses training · Creative Courses",
     kicker: "🎨 Tutor training · Mini-courses",
     heroTitle: "Get ready for the <span class=\"hl\">creative</span> mini-courses",
-    lead: "A short, practical training for your first lessons of <b>Video Creation</b>, <b>Sound Design</b> and <b>Pixel Art</b>. Three modules — go through them in order.",
+    lead: "A short, practical training for your first lessons of <b>Sound Design</b> and <b>Pixel Art</b>. Two modules — go through them in order.",
     regionLine: "Version: {badge} · {region}",
     changeVersion: "Change version",
     navDone: "{done}/{total} modules",
@@ -39,20 +40,17 @@ window.MT = {
     badgeDone: "✓ Done",
     goModule: "Go to Module {n} →",
     ctaQuizTitle: "Module check",
-    ctaQuizText: "{n} questions about the three courses, one at a time. You need {pct}% to pass, and you can try again as many times as you want.",
+    ctaQuizText: "{n} questions about the two courses, one at a time. You need {pct}% to pass, and you can try again as many times as you want.",
     lastScore: "Your last result: {pct}%",
     startCheck: "Start the module check →",
     retake: "↺ Take the check again",
-    ctaNextTitle: "Ready for the lesson in Classroom?",
-    ctaNextText: "The last module is the simulator: see the first lesson from the tutor’s view.",
-    ctaSimTitle: "Finish the simulator guide",
-    ctaSimText: "The training is complete when you finish the guide of the simulator.",
-    ctaSimDone: "Now go back to the LMS platform and complete the short final test below the training.",
+    ctaCheckTitle: "Complete the module check",
+    ctaCheckText: "Answer the Lesson 1 questions above to complete the training. You need {pct}%.",
     qmeta: "📝 Module 1 · Question {i} of {total}",
     nextQuestion: "Next question →",
     seeResult: "See my result →",
     fbRight: "<b>✅ Correct!</b> ",
-    fbWrong: "<b>❌ Not quite.</b> ",
+    fbWrong: "<b>❌ Not quite.</b> Review the module to find the right answer.",
     passedTitle: "Module 1 passed!",
     failTitle: "Almost there!",
     scoreLine: "{score} of {n} correct.",
@@ -62,14 +60,23 @@ window.MT = {
     flipHint: "Tap to flip",
     videoSoon: "Video coming soon",
     videoSoonHint: "The link will be added here.",
-    yourIds: "Your course IDs in the BO ({region}):",
+    idsTitle: "⚠️ The video shows an <u>example</u> course",
+    idsText: "In your real lessons, these are the course IDs you’ll use ({region}):",
+    idsNote: "🔎 Remember to <b>compare them with the ID of your groups</b> before you study a lesson.",
     openBo: "Open course {id} in the BO ↗",
+    idSoon: "ID coming soon",
     quiz: {
       check: "Check my answers",
       retry: "↺ Try again",
       answered: "{n}/{total} answered",
       pass: "✅ {right}/{total} correct ({pct}%). Well done!",
-      fail: "❌ {right}/{total} correct ({pct}%). Read the explanations and try again."
+      fail: "❌ {right}/{total} correct ({pct}%). Look for the answers in Lesson 1 and try again.",
+      wrong: "❌ Incorrect. Look for it in Lesson 1."
+    },
+    final: {
+      title: "You’ve completed the training!",
+      close: "Close",
+      text: "<p>You’re ready for your first creative mini-course lessons. 💜</p><p>Now go back to the <b>LMS platform</b> to finish the training: complete the <b>short final test</b> that appears below the training.</p>"
     },
     course: {
       timeline: "🗓️ The course, lesson by lesson",
@@ -83,21 +90,18 @@ window.MT = {
       nextLesson: "Next lesson",
       endText: "That’s {name}.",
       next: "Next course: {name} →",
-      toCheck: "Go to the module check ↓"
+      toCheck: "Go to the module check →"
     }
   },
 
-  /* The 3 modules: id (don’t change), emoji, colour, title, card text (home) and goal (top of the module page) */
+  /* The modules: id (don’t change), emoji, colour, title, card text (home) and goal (top of the module page) */
   modules: [
-    { id: "m1", e: "🎨", color: "#F03D9E", title: "Meet the creative mini-courses",
-      desc: "What mini-courses are and what happens in each lesson of Video Creation, Sound Design and Pixel Art.",
-      obj: "🎯 <b>Goal:</b> know the three courses lesson by lesson: what happens, the goal and what each student achieves." },
-    { id: "m2", e: "🌟", color: "#C4F046", title: "How to deliver an amazing lesson",
-      desc: "Study the material, know Kodland Sparks, watch an excellent lesson and keep the keys in mind.",
-      obj: "🎯 <b>Goal:</b> an amazing lesson starts before the lesson. Learn where the material is, how the platform works and what makes the difference." },
-    { id: "m3", e: "🏫", color: "#3E7BFA", title: "The lesson in Classroom",
-      desc: "A simulator of the first lesson of Pixel Art, from the tutor’s view.",
-      obj: "🎯 <b>Goal:</b> see how the first lesson looks in Classroom before you teach it." }
+    { id: "m1", e: "🎨", color: "#F03D9E", time: "⏱ 8 min of reading + the test", title: "Meet the creative mini-courses",
+      desc: "What mini-courses are and what happens in each lesson of Sound Design and Pixel Art.",
+      obj: "🎯 <b>Goal:</b> know the two courses lesson by lesson: what happens, the goal and what each student achieves." },
+    { id: "m2", e: "🌟", color: "#C4F046", time: "⏱ 1 hour, including first lesson self-study", title: "How to deliver an amazing lesson",
+      desc: "Study the material, know Kodland Sparks, watch excellent lessons and check that you know Lesson 1.",
+      obj: "🎯 <b>Goal:</b> an amazing lesson starts before the lesson. Learn where the material is, how the platform works and what makes the difference." }
   ],
 
   /* ================= MODULE 1 ================= */
@@ -106,37 +110,39 @@ window.MT = {
     whatIntro: "<b>Mini-courses</b> give students the chance to explore different subjects through <b>shorter, topic-focused courses</b>, instead of committing to one long educational programme. Flip the cards:",
     cards: [
       ["⏱️", "Shorter", "Each course is short and focused on one topic, so students reach a finished, real project quickly."],
-      ["🧭", "Explore", "Students can try different subjects — video, music, pixel art, coding, science — and discover what they enjoy most."],
+      ["🧭", "Explore", "Students can try different subjects — music, pixel art, coding — and discover what they enjoy most."],
       ["🧩", "Connected", "Some courses work together: the graphics students draw in Pixel Art and the sounds they make in Sound Design can go into the game they build in Vibe Coding."]
     ],
-    leadIn: "Next, we’ll introduce you to the <span>three short courses</span> creative students can take:",
+    leadIn: "Next, we’ll introduce you to the <span>two short courses</span> creative students can take:",
     coursesTitle: "The courses",
     coursesIntro: "Open each course and follow its timeline: what happens in every lesson, its goal and what each student achieves.",
 
     check: {
-      title: "📝 Module check",
-      intro: "4 questions about the three courses. You need 75% to pass, and you can try again as many times as you want.",
       questions: [
-        { tag: "Video Creation", q: "What does each student make in <b>Lesson 1</b> of Video Creation?",
-          o: ["A complete 45-second final video, planned and edited alone, with a cover, a voiceover, captions and an ending",
-              "A short video that starts with a hook",
-              "A “3 facts about…” script improved by the AI helper and turned into a voiceover with captions in CapCut"],
-          a: 1, why: "Lesson 1 is “My Channel and the Hook”: the channel intro plus a 10–15-second video that starts with a hook. The script comes in Lesson 2 and the final video in Lesson 5." },
-        { tag: "Sound Design", q: "In <b>Lesson 4</b> of Sound Design (horror and fantasy), what changes between the two versions of the theme?",
-          o: ["Everything: students start a brand-new track for each world, with new instruments, a new rhythm and a new tempo",
-              "Only the volume: the dark version is played more quietly and the fantasy version louder, so the player feels the change",
-              "The scale, the chords and the bass"],
-          a: 2, why: "The instruments and the rhythm stay the same; the scale, the chords and the bass change the mood (minor and lower for horror, major and brighter for fantasy)." },
-        { tag: "Pixel Art", q: "What is the rule for light in every lesson of Pixel Art?",
-          o: ["It always comes from the top left",
-              "Each student chooses a new light direction for every drawing, so that the game graphics look varied and more interesting",
-              "Light is only added in the last lesson, when students check one palette and one scale for the project page"],
-          a: 0, why: "Light always comes from the top left — on the coin, the hero, the enemies and the background — so all the graphics look like one game." },
-        { tag: "Bonus lesson", q: "What is the bonus lesson “Assemble your game” about?",
-          o: ["A free lesson where students repeat their favourite activity from any course and publish it again with a new name",
-              "Putting their own graphics and sounds into the runner",
-              "A final exam about all the creative courses, which students must pass to receive their course certificate"],
-          a: 1, why: "It’s for students who took Pixel Art, Sound Design and Vibe Coding: they put their own graphics, music and sounds into their Vibe Coding runner and publish it." }
+        { tag: "Sound Design", q: "What does each student make in <b>Lesson 1</b> of Sound Design?",
+          o: ["A calm loop for the menu that repeats with no break",
+              "Four short sounds for a coin, a jump, a hit and a boost",
+              "A fast running theme at about 160 BPM with a bass line",
+              "Two moods of the same theme: a dark and a bright one"],
+          a: 0, why: "Lesson 1 is “Menu Music”: menu_loop, a calm loop where bar 4 leads back into bar 1 with no break." },
+        { tag: "Sound Design", q: "In <b>Lesson 4</b> of Sound Design, what changes between the horror and the fantasy versions of the theme?",
+          o: ["The instruments, the rhythm and the tempo of the track",
+              "The scale, the chords and the bass, with the same instruments",
+              "Only the volume: the horror one is quieter than the other",
+              "Only the melody, which the student writes again from zero"],
+          a: 1, why: "The instruments and the rhythm stay the same; the scale, the chords and the bass change the mood." },
+        { tag: "Pixel Art", q: "Which rule about light do students follow in <b>every</b> lesson of Pixel Art?",
+          o: ["Light always comes from the bottom right of the drawing",
+              "Each student picks a new light direction for every work",
+              "Light always comes from the top left of the drawing",
+              "Light is only added at the end, on the project page"],
+          a: 2, why: "Light always comes from the top left — the coin, the hero, the enemies and the background — so all the graphics look like one game." },
+        { tag: "Pixel Art", q: "In which lesson of Pixel Art do students draw obstacles and enemies in their hero’s style?",
+          o: ["Lesson 1, right after the reward coin starts to spin",
+              "Lesson 2, together with the palette of the anime hero",
+              "Lesson 5, as the very last part of the project page",
+              "Lesson 4, after the hero has been drawn and animated"],
+          a: 3, why: "Lesson 4 “Obstacles and Enemies”: the same outline colour, the same light and the right size next to the hero." }
       ]
     }
   },
@@ -146,18 +152,20 @@ window.MT = {
     videos: [
       { icon: "📚", section: "Study the material before the lesson",
         title: "Where the lesson material is and how to read it",
-        text: "Before every lesson, study it in the BO: open the course with the <b>correct ID for your region</b>, go to the lesson’s assignments and read the <b>Teacher notes</b> of every card. This video shows you the whole path.",
-        list: ["The course in the BO and its ID for your region.", "The lesson’s cards (assignments): they are the lesson content.", "The Teacher notes inside each card — only you see them. The first card has the notes for the whole lesson."],
+        text: "Before every lesson, study it in the BO: open the course, go to the lesson’s assignments and read the <b>Teacher notes</b> of every card. This video shows you the whole path.",
+        list: ["The course in the BO and its ID.", "The lesson’s cards (assignments): they are the lesson content.", "The Teacher notes inside each card — only you see them. The first card has the notes for the whole lesson."],
         showIds: true,
-        url: "" },
+        url: "https://drive.google.com/file/d/15FygE2GD1DvcpDvNTQdJsFP9LQry-q15/preview" },
       { icon: "⚡", section: "Know Kodland Sparks",
         title: "How Kodland Sparks works",
         text: "To deliver an excellent lesson you need to know <b>Kodland Sparks</b>: the platform where students create in the Studio, publish their work and build their project page. In this short video you’ll learn how to use it.",
-        url: "" },
-      { icon: "🌟", section: "An excellent lesson in action",
-        title: "Watch an excellent lesson",
+        url: "https://drive.google.com/file/d/1u5o_igOwtIGBLedXGWH4eNktCBqx7Onf/preview" },
+      { icon: "🌟", section: "Excellent lessons in action",
+        title: "Watch excellent lessons",
         text: "To deliver an excellent lesson, watch one. Here you’ll see everything from this training in action: the structure of the lesson, the questions, the feedback and the activities on the platform.",
-        url: "" }
+        /* One video per course: [title, Google Drive /preview link] */
+        note: "⏩ You don’t need to watch the whole lesson: review the parts that help you understand its <b>structure</b> — the opening, an activity, the closing.",
+        examples: [["🎶 A Sound Design lesson", "https://drive.google.com/file/d/19lmD5drfCsvbXDvtanSNWH14bH0Fd0-9/preview"], ["👾 A Pixel Art lesson", "https://drive.google.com/file/d/1wPmDvH54l1XkEESdONjISY_rzv2iMbr9/preview"]] }
     ],
     /* Interactive activities (short), shown inside “Study the material before the lesson” */
     activities: {
@@ -181,108 +189,47 @@ window.MT = {
       ["📤", "Students submit from their platform", "Students complete the interactive activities and click Submit from their own platform — not only from yours.", "#ffd34d"],
       ["🚀", "Get them excited for next time", "Close with a teaser of the next lesson: what they’ll create and why it’s cool.", "#4ade80"]
     ],
-    tipsTitle: "🎯 Course by course",
-    tipsIntro: "What makes the difference in each course, from its lessons:",
     check: {
       title: "Module check: Lesson 1",
-      intro: "To prove you know how to access the content, open the BO of each course ({region}) and go to <b>Lesson 1</b>. Answer the 8 questions with the cards in front of you: all of them are about the <b>first lesson</b>.",
+      intro: "To prove you know how to access the content, open the BO of each course ({region}) and go to <b>Lesson 1</b>. Answer the 8 questions while you read it: all of them are about the <b>first lesson</b>.",
       questions: [
-        { tag: "Video Creation · L1", q: "First lesson, card <b>“Your channel and intro”</b>: what does the student make in this activity?",
-          o: ["A moving 4–6-frame intro in Animation Studio", "A ten-second voiceover recorded inside CapCut", "A cover image with a big title for the channel", "A short script with three facts about the topic"],
-          a: 0, why: "The student names the channel and draws a 4–6-frame intro on a tall canvas, publishes it in Sparks and downloads the GIF. No CapCut is needed in this card." },
-        { tag: "Video Creation · L1", q: "First lesson, card <b>“Export and hand in”</b>: which codec does the student choose when exporting?",
-          o: ["HEVC, the default codec", "H.264, plays everywhere", "ProRes, the top quality", "AV1, the smallest file"],
-          a: 1, why: "H.264: HEVC is the default, and some computers can’t play it. Then the student uploads the file to the task." },
-        { tag: "Sound Design · L1", q: "First lesson, card <b>“Settings and a calm tempo”</b>: which tempo is right for menu_loop?",
-          o: ["About 160 BPM, for a run", "About 60 BPM, very slow", "About 105 BPM (95–110)", "About 200 BPM, very fast"],
-          a: 2, why: "The menu music is calm: about 105 BPM (95–110). The fast ~160 BPM loop is the main level theme of Lesson 3." },
-        { tag: "Sound Design · L1", q: "First lesson, card <b>“A loop with no break”</b>: what does the student listen to closely?",
-          o: ["The seam from bar 4 back to bar 1", "The volume of the melody and drums", "The first note of the short melody", "The tempo of the sparkles at the end"],
-          a: 0, why: "The promise of the lesson is a loop with no break: the student listens to 3 repeats and checks the seam where bar 4 leads back into bar 1." },
-        { tag: "Pixel Art · L1", q: "First lesson, card <b>“Light and depth”</b>: where do the highlight and the shadow go?",
-          o: ["Highlight bottom right, shadow top left", "Highlight in the centre, shadow all round", "Highlight top left, shadow bottom right", "The student chooses a new side each time"],
-          a: 2, why: "Light always comes from the top left: 2–3 light pixels at the top left, a darker shade on the bottom and right sides." },
-        { tag: "Pixel Art · L1", q: "First lesson, card <b>“Save and publish”</b>: why does the student also save the GIF on the computer?",
-          o: ["Sparks only accepts files from Downloads", "A published coin doesn’t reopen in Studio", "The tutor marks the GIF file, not the link", "The GIF is the homework of the next lesson"],
-          a: 1, why: "A published Pixel Studio drawing doesn’t open in the Studio again: to change it later, the student imports the saved file into a new canvas." },
-        { tag: "All three · L1", q: "Last card of the first lesson (the show): which formula do you use to give feedback?",
-          o: ["A score out of ten for the work", "A comparison with the best student", "Name + what worked + one tip", "Only praise, with no tips at all"],
-          a: 2, why: "Name + what worked + one tip, and never compare students. For example: “Alex, your symbol is clear even when small. Tip: make the shadow one shade darker.”" },
-        { tag: "Sound Design + Pixel Art · L1", q: "First lesson of Sound Design and Pixel Art: what does the student do after publishing in Sparks?",
-          o: ["Sends the file to the tutor by email", "Pastes the link and clicks Submit", "Shares the screen to show the work", "Nothing: Sparks sends it to the tutor"],
-          a: 1, why: "Publishing in Sparks and handing in are two steps: the student copies the link, pastes it in the card and clicks Submit." }
+        { tag: "Sound Design · Lesson 1", q: "What tempo should menu_loop have?",
+          o: ["150–170 BPM, a running tempo", "95–110 BPM, a calm tempo", "60–70 BPM, a very slow tempo", "180–200 BPM, a racing tempo"],
+          a: 1, why: "Menu music is calm: about 105 BPM (95–110). The fast ~160 BPM loop is the main theme of Lesson 3." },
+        { tag: "Sound Design · Lesson 1", q: "What must happen when menu_loop plays again and again?",
+          o: ["The melody gets louder on every new repeat", "A new instrument joins on every new repeat", "Bar 4 leads back into bar 1 with no break", "The tempo goes up a little on every repeat"],
+          a: 2, why: "The promise of the lesson is a loop with no break: the student listens to 3 repeats and checks the seam from bar 4 to bar 1." },
+        { tag: "Sound Design · Lesson 1", q: "Which scale do the settings of menu_loop use, and why?",
+          o: ["Pentatonic, so any notes sound good together", "Chromatic, so the music sounds dark and tense", "Major, so every chord sounds bright and happy", "Minor, so the menu sounds calm and a bit sad"],
+          a: 0, why: "Settings: 4 bars, 4 beats, Division 2, 3 octaves, Pentatonic, note C. The pentatonic scale makes any notes sound good together." },
+        { tag: "Sound Design · Lesson 1", q: "How does the student hand in menu_loop at the end of the lesson?",
+          o: ["Records the screen and uploads the video file", "Sends the MP3 file to the tutor in the chat", "Shares the screen and plays it for the tutor", "Saves a WAV, publishes it and pastes the link"],
+          a: 3, why: "menu_loop.wav is saved (it’s needed in the bonus lesson), the track is published in Sparks (private is fine) and the link is pasted in the card." },
+        { tag: "Pixel Art · Lesson 1", q: "What size is the canvas of the student’s coin?",
+          o: ["32 × 32 pixels", "64 × 64 pixels", "16 × 16 pixels", "48 × 48 pixels"],
+          a: 2, why: "The coin is drawn on a 16 × 16 canvas. 64 × 64 is the hero’s canvas in Lesson 2." },
+        { tag: "Pixel Art · Lesson 1", q: "Where do the highlight and the shadow of the coin go?",
+          o: ["Highlight top left, shadow bottom right", "Highlight bottom right, shadow top left", "Highlight in the centre, shadow all round", "The student chooses a new side each time"],
+          a: 0, why: "Light always comes from the top left: 2–3 light pixels at the top left, a darker shade on the bottom and right sides." },
+        { tag: "Pixel Art · Lesson 1", q: "How does the student draw the highlight of the coin?",
+          o: ["A big white spot of light", "A light line all round it", "2 or 3 small light pixels", "Light pixels on every edge"],
+          a: 2, why: "2–3 light pixels at the top left, not a big white spot. The shadow goes on the bottom and right sides." },
+        { tag: "Pixel Art · Lesson 1", q: "Why does the student also save the GIF on the computer?",
+          o: ["Sparks only accepts files from the Downloads", "Only the saved file can be edited again later", "The tutor marks the GIF file and not the link", "The GIF file is the homework for next lesson"],
+          a: 1, why: "A published Pixel Studio drawing doesn’t open in the Studio again: to change it later, the student imports the saved file into a new canvas." }
       ]
-    }
-  },
-
-  /* ================= MODULE 3 ================= */
-  m3: {
-    sim: "../classroom-sim/Classroom_Sim.html?course=pixel",
-    secTitle: "Classroom simulator",
-    intro: "To finish the training, we’ve prepared a simulator where you can see how the lesson looks in Classroom from the tutor’s view. There’s a guide to walk you through it, but you can also click the basic options yourself.",
-    how: [
-      ["🧭", "<b>Follow the guide.</b> Click the highlighted elements: the guide shows you each part of the lesson."],
-      ["↔️", "<b>Go back or forward</b> at any time with the buttons of the guide card."],
-      ["🖱️", "<b>Explore freely.</b> When the guide ends, you can click through the whole lesson on your own."]
-    ],
-    start: "▶ Start the simulator",
-    startHint: "Pixel Art · Lesson 1 · Animating a Reward Coin",
-    full: "Open the simulator in full screen ↗",
-    todo: "Guide not finished yet",
-    done: "✓ Guide completed",
-    final: {
-      wait: "Finish the simulator guide to complete the training.",
-      title: "You’ve completed the training!",
-      text: "<p>You’re ready for your first creative mini-course lessons. 💜</p><p>Now go back to the <b>LMS platform</b> to finish the training: complete the <b>short final test</b> that appears below the training.</p>"
     }
   },
 
   /* ================= THE COURSES ================= */
   courses: [
 
-    /* ---------- VIDEO CREATION ---------- */
-    {
-      id: "video", icon: "🎬", name: "Video Creation", label: "Creative course",
-      tagline: "Short videos people want to watch to the end — about something students love, without showing their face.",
-      facts: [["Age", "10–13"], ["Lessons", "5 × 60 min"], ["Level", "Beginner"], ["Tools", "CapCut Desktop · Animation Studio in Sparks"]],
-      bo: { uk: "2190", usa: "2194" },
-      lessons: [
-        { title: "My Channel and the Hook", meta: "60 min · 6 cards + homework",
-          happens: "Students choose the topic of their channel, draw a moving intro in Animation Studio and publish it in Sparks. They learn that viewers decide in the first 2 seconds, download a clip and make their first video in CapCut.",
-          goal: "Start a video with a hook that keeps the viewer in the first seconds.",
-          result: "A tall 10–15-second video: the channel intro, a clip that starts with its best moment and a hook text from second 0. The file is handed in; the intro is published in Sparks." },
-        { title: "The Script", meta: "60 min · 6 cards + homework",
-          happens: "Students write a “3 facts about…” script about their topic, ask the AI helper Aiko where it gets boring, decide what to keep and rewrite it. Then they turn each line into a CapCut voice with captions.",
-          goal: "Write a short script and improve it with AI feedback — the student decides.",
-          result: "A tall 20–30-second video: the intro, three clips, a CapCut voice that reads the script and the lines on screen as captions." },
-        { title: "Pacing", meta: "60 min · 7 cards + homework",
-          happens: "Students record their own gameplay (or use stock clips), find where it gets boring, cut the slow parts, speed one part up and put sounds on three key moments.",
-          goal: "Edit for pacing: nothing slow, energy on the key moments.",
-          result: "A tall 20–30-second highlights video with the slow parts cut, one part sped up and sounds on three key moments." },
-        { title: "Storytime", meta: "60 min · 7 cards + homework",
-          happens: "Students plan a short story about their hobby in three parts — beginning, problem, ending — get two AI pictures and questions from Aiko, voice it in CapCut and build it with stock clips.",
-          goal: "Tell a short story with a beginning, a problem and an ending, without showing their face.",
-          result: "A tall 15–25-second story video told by a CapCut voice, with stock clips, two AI pictures from Sparks and captions." },
-        { title: "Final Project: My Best Video", meta: "60 min · 7 cards + homework",
-          happens: "Students plan and edit a new video on their own, using everything from lessons 1–4, and make a cover in CapCut.",
-          goal: "Make a complete video alone: hook, voice or captions, pacing, sound and an ending.",
-          result: "A new 30–45-second video with the intro, a hook in the first 2 seconds, no slow parts, sounds, an ending and a cover." }
-      ],
-      tips: [
-        ["⬇️", "Start CapCut in the opening", "CapCut can take a while to download. Start it in the first card — the intro in Animation Studio doesn’t need CapCut, so nobody waits."],
-        ["🪝", "Test the hook together", "Watch the first 2 seconds with the student and ask: “Would you keep watching?”"],
-        ["💾", "Export in H.264", "Not HEVC (the default): some computers can’t play it. Then the student uploads the file to the task."],
-        ["🙈", "No face needed", "Students use stock clips, their own gameplay and AI images. Check camera and microphone only for the lesson itself."],
-        ["🔗", "Links, not files, in Sparks", "Sparks takes links: the homework video goes on YouTube, Vimeo or Canva (a parent’s account for young students), then the link goes in Sparks."]
-      ]
-    },
-
     /* ---------- SOUND DESIGN ---------- */
     {
       id: "music", icon: "🎶", name: "Sound Design", label: "Creative course",
       tagline: "All the audio for a runner game — menu music, event sounds and level themes — without reading music.",
       facts: [["Lessons", "5 × 60 min + bonus"], ["Level", "Beginner"], ["Tool", "Music Studio in Kodland Sparks"], ["Music skills", "Not needed"]],
-      bo: { uk: "2151", usa: "2191" },
+      bo: { uk: "2151", usa: "2191", apac: "" /* APAC: ID pending */ },
       lessons: [
         { title: "Menu Music", meta: "60 min · 12 cards + homework",
           happens: "Students open Music Studio and explore it, choose the mood of their runner and build a calm loop for the menu layer by layer: rhythm, background, melody and sparkles.",
@@ -308,14 +255,7 @@ window.MT = {
       bonus: { title: "Assemble your game", meta: "60 min · 11 cards + homework",
         happens: "For students who took Pixel Art, Sound Design and Vibe Coding: they open their Vibe Coding runner and put in their own graphics, music and sound effects.",
         goal: "Bring three courses together in one game.",
-        result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." },
-      tips: [
-        ["🔊", "Check the sound both ways", "In the opening, check that you can hear the student’s sound and they can hear you: they listen to their tracks all lesson."],
-        ["🔁", "Listen to the seam together", "Bar 4 → bar 1. Ask: “Where does the loop start again?” If you can’t hear it, the seam is good."],
-        ["🐢", "Menu music is calm", "About 105 BPM (95–110), a rhythm with pauses. Menu music is not chase music."],
-        ["💾", "WAV + publish + link", "Every track is saved as WAV — the files are needed in the bonus lesson — published in Sparks and pasted in the card."],
-        ["🗂️", "Slots: one rule", "A published work can leave its slot. Never clear a work that is not published."]
-      ]
+        result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." }
     },
 
     /* ---------- PIXEL ART ---------- */
@@ -323,7 +263,7 @@ window.MT = {
       id: "pixel", icon: "👾", name: "Pixel Art", label: "Creative course",
       tagline: "The graphics for a runner game: a reward, a hero, obstacles and enemies — pixel by pixel.",
       facts: [["Lessons", "5 × 60 min + bonus"], ["Level", "Beginner"], ["Tool", "Pixel Studio in Kodland Sparks"], ["Drawing skills", "Not needed"]],
-      bo: { uk: "2150", usa: "2193" },
+      bo: { uk: "2150", usa: "2193", apac: "" /* APAC: ID pending */ },
       lessons: [
         { title: "Animating a Reward Coin", meta: "60 min · 10 cards + homework",
           happens: "Students sign in to Sparks, warm up in Pixel Studio drawing a star and an apple, then build their own 16×16 coin step by step — outline, gold and a symbol, shadow and highlight — and make it spin.",
@@ -349,14 +289,7 @@ window.MT = {
       bonus: { title: "Assemble your game", meta: "60 min · 11 cards + homework",
         happens: "For students who took Pixel Art, Sound Design and Vibe Coding: they open their Vibe Coding runner and put in their own graphics, music and sound effects.",
         goal: "Bring three courses together in one game.",
-        result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." },
-      tips: [
-        ["☀️", "Light from the top left", "In every lesson: highlight at the top left, shadow at the bottom right. Ask: “Show me where your light comes from.”"],
-        ["🔍", "Zoom out to check", "A good pixel shape is clear from far away. Ask the student to zoom out: “Would a friend know it without a label?”"],
-        ["💾", "Save the file, then publish", "A published drawing doesn’t reopen in the Studio: the GIF or PNG on the computer is the way to edit it later."],
-        ["🔒", "Private is fine", "When publishing, Private is fine — you can still see the work."],
-        ["🤖", "The AI mentor explains", "Stuck? The AI mentor in the Studio sees the drawing and gives tips, but it doesn’t draw for the student."]
-      ]
+        result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." }
     }
   ]
 };
