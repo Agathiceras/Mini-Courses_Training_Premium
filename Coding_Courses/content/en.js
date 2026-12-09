@@ -1,229 +1,108 @@
 /* =====================================================================
-   MINI-COURSES TRAINING · CODING & TECHNOLOGY — CONTENT FILE (English · UK + USA)
-   ---------------------------------------------------------------------
-   All the texts of this training. The engine is ../../assets/mt-engine.js
-   - Translate ONLY the text inside quotes. Keep key names, ids, {placeholders},
-     HTML tags, emojis, links, file names and the numbers after  a:
-     (index of the right answer, 0 = first).
-   - Inside the texts, never use straight quotes or apostrophes: use ’ “ ” instead.
-   - VIDEOS: m2.videos[].url (Google Drive /preview links). Empty = “Video coming soon”.
+   MINI-COURSES TRAINING · CODING & TECHNOLOGY — CONTENT (English · UK / USA / APAC)
+   Engine: ../../assets/engine.js · real lesson material: ../../assets/lessons-vibe.js
+   - Translate ONLY the text inside quotes. Keep keys, ids, {placeholders}, links,
+     file names, HTML tags and the numbers after  a:  (0 = first option).
+   - Quizzes and checks: a wrong answer is only marked wrong; the right answer is never shown.
+   - Each step has three parts: exp (Explanation) · ex (Example) · you (Your turn).
+     Each step opens only when "Your turn" of the step before is solved.
+   - ?region=uk|usa|apac only changes the BO course IDs (courses.<id>.bo).
    ===================================================================== */
-window.MT = {
-
+window.EM2 = {
+  id: "mini-courses-coding",          // LMS training id
   lang: "en",
-  track: "coding",
+  title: "Coding & Technology Mini-courses",
+  chip: "Tutor training · Mini-courses",
+  footer: "kodland · Mini-courses training · Coding & Technology",
   passPct: 75,
 
   regions: {
-    uk:  { badge: "UK", name: "United Kingdom" },
-    usa: { badge: "US", name: "United States" },
+    uk:   { badge: "UK", name: "United Kingdom" },
+    usa:  { badge: "US", name: "United States" },
     apac: { badge: "APAC", name: "Asia-Pacific" }
   },
 
   ui: {
-    pageTitle: "Coding & Technology Mini-courses",
-    logoSub: "Coding & Technology Mini-courses",
-    footer: "kodland · Mini-courses training · Coding & Technology",
-    kicker: "💻 Tutor training · Mini-courses",
-    heroTitle: "Get ready for the <span class=\"hl\">Vibe Coding</span> mini-course",
-    lead: "A short, practical training for your first lessons of <b>Vibe Coding</b>. Two modules — go through them in order.",
-    regionLine: "Version: {badge} · {region}",
+    stepOf: "Step {n} of {total}",
+    nextUp: "Next up",
+    finish: "Finish the training",
+    back: "← Back",
+    next: "Continue →",
+    start: "Let’s start →",
+    welcome: "Welcome",
+    done: "Done",
+    keyTakeaway: "Key takeaway:",
+    howTitle: "Every step works the same way",
+    outcomesTitle: "By the end you will:",
+    secs: {
+      exp: ["💡", "Explanation", "What you need to know"],
+      ex:  ["👀", "Example", "See it in the real lesson"],
+      you: ["✍️", "Your turn", "Try it yourself"]
+    },
+    regionLine: "{badge} · {name}",
     changeVersion: "Change version",
-    navDone: "{done}/{total} modules",
-    navModules: "← Modules",
-    navBackModule: "← Back to the module",
-    progLabel: "modules completed",
-    progAllDone: "All modules completed 🎉",
-    moduleN: "Module {n}",
-    eyebrow: "Module {n} of {total}",
-    badgeStart: "Start →",
-    badgeDone: "✓ Done",
-    goModule: "Go to Module {n} →",
-    ctaQuizTitle: "Module check",
-    ctaQuizText: "{n} questions about the course, one at a time. You need {pct}% to pass, and you can try again as many times as you want.",
-    lastScore: "Your last result: {pct}%",
-    startCheck: "Start the module check →",
-    retake: "↺ Take the check again",
-    ctaCheckTitle: "Complete the module check",
-    ctaCheckText: "Answer the Lesson 1 questions above to complete the training. You need {pct}%.",
-    qmeta: "📝 Module 1 · Question {i} of {total}",
-    nextQuestion: "Next question →",
-    seeResult: "See my result →",
-    fbRight: "<b>✅ Correct!</b> ",
-    fbWrong: "<b>❌ Not quite.</b> Review the module to find the right answer.",
-    passedTitle: "Module 1 passed!",
-    failTitle: "Almost there!",
-    scoreLine: "{score} of {n} correct.",
-    nextUnlocked: "Next: <b>{title}</b>.",
-    failText: "Review the course and try again.",
-    reviewModule: "Review the module",
-    flipHint: "Tap to flip",
-    videoSoon: "Video coming soon",
-    videoSoonHint: "The link will be added here.",
-    idsTitle: "⚠️ The video shows an <u>example</u> course",
-    idsText: "In your real lessons, this is the course ID you’ll use ({region}):",
-    idsNote: "🔎 Remember to <b>compare it with the ID of your groups</b> before you study a lesson.",
-    openBo: "Open course {id} in the BO ↗",
+    viewTutor: "👩‍🏫 What you see",
+    viewStudent: "🧒 What the student sees",
+    tnLabel: "Teacher notes",
+    cardN: "Card {n}",
+    lessonN: "Lesson {n}",
+    bonus: "Bonus lesson",
+    timelineHint: "Tap a lesson to see what happens in it, its goal and what every student leaves with.",
+    happens: "What happens",
+    goal: "Lesson goal",
+    result: "Each student leaves with",
+    openProject: "Open the project",
+    fileBox: "Drop a file here or click to upload",
+    choose: "Choose…",
+    openBo: "Open {name} in the BO · course {id}",
     idSoon: "ID coming soon",
-    quiz: {
-      check: "Check my answers",
-      retry: "↺ Try again",
-      answered: "{n}/{total} answered",
-      pass: "✅ {right}/{total} correct ({pct}%). Well done!",
-      fail: "❌ {right}/{total} correct ({pct}%). Look for the answers in Lesson 1 and try again.",
-      wrong: "❌ Incorrect. Look for it in Lesson 1."
-    },
-    final: {
-      title: "You’ve completed the training!",
-      close: "Close",
-      text: "<p>You’re ready for your first Vibe Coding lessons. 💙</p><p>Now go back to the <b>LMS platform</b> to finish the training: complete the <b>short final test</b> that appears below the training.</p>"
-    },
-    course: {
-      timeline: "🗓️ The course, lesson by lesson",
-      timelineHint: "Tap a lesson on the line to see what happens in it.",
-      lessonN: "Lesson {n}",
-      bonus: "Bonus lesson",
-      happens: "What happens",
-      goal: "Lesson goal",
-      result: "Each student leaves with",
-      prevLesson: "Previous lesson",
-      nextLesson: "Next lesson",
-      endText: "That’s {name}.",
-      next: "Next course: {name} →",
-      toCheck: "Go to the module check →"
-    }
+    boRegion: "Course ID for your version ({badge} · {region}): {id}. Compare it with the course ID of your group.",
+    idsTitle: "The video shows an example course.",
+    idsText: "In your real lessons, use the course ID of your version ({region}):",
+    idsNote: "🔎 Always compare it with the course ID of your group before you study a lesson.",
+    videoSoon: "Video coming soon: the link will be added here.",
+    quizRight: "✅ Correct! ",
+    quizWrong: "❌ Incorrect. Review the content above and try again.",
+    wrongMark: "❌ Incorrect",
+    checkAnswers: "Check my answers",
+    answered: "{n}/{total} answered",
+    retry: "↺ Try again",
+    checkPass: "✅ {right}/{total} correct. Well done!",
+    checkFail: "❌ {right}/{total} correct. Review the content above and try again.",
+    checkLocked: "🔒 Complete the step above first.",
+    checksHint: "Tick every line to finish the training.",
+    surveyTag: "Your opinion · no wrong answer",
+    lockRule: "Each step opens when you solve “Your turn” of the step before.",
+    lockedNext: "Solve “Your turn” to open the next step.",
+    lockedStep: "🔒 This step opens when you solve “Your turn” of the step before.",
+    startLocked: "",
+    finalTitle: "You’ve completed the training! 🎉",
+    finalText: "Now go back to the <b>LMS platform</b> and continue with the next step.",
+    close: "Close",
+    videoOpen: "Open in a new tab ↗",
+    zoom: "Zoom",
+    devLink: "🛠 Developer",
+    devAll: "Mark all done"
   },
 
-  /* The modules: id (don’t change), emoji, colour, title, card text (home) and goal (top of the module page) */
-  modules: [
-    { id: "m1", e: "💻", color: "#3E7BFA", time: "⏱ 8 min of reading + the test", title: "Meet the Vibe Coding mini-course",
-      desc: "What mini-courses are and what happens in each lesson of Vibe Coding.",
-      obj: "🎯 <b>Goal:</b> know the course lesson by lesson: what happens, the goal and what each student achieves." },
-    { id: "m2", e: "🌟", color: "#C4F046", time: "⏱ 1 hour, including first lesson self-study", title: "How to deliver an amazing lesson",
-      desc: "Study the material, know Kodland Sparks, watch an excellent lesson and check that you know Lesson 1.",
-      obj: "🎯 <b>Goal:</b> an amazing lesson starts before the lesson. Learn where the material is, how the platform works and what makes the difference." }
-  ],
-
-  /* ================= MODULE 1 ================= */
-  m1: {
-    whatTitle: "What are mini-courses?",
-    whatIntro: "<b>Mini-courses</b> give students the chance to explore different subjects through <b>shorter, topic-focused courses</b>, instead of committing to one long educational programme. Flip the cards:",
-    cards: [
-      ["⏱️", "Shorter", "Each course is short and focused on one topic, so students reach a finished, real project quickly."],
-      ["🧭", "Explore", "Students can try different subjects — coding, music, pixel art — and discover what they enjoy most."],
-      ["🧩", "Connected", "Some courses work together: the runner game students build in Vibe Coding can get the graphics they draw in Pixel Art and the sounds they make in Sound Design."]
-    ],
-    leadIn: "Next, we’ll introduce you to the <span>short coding course</span> students can take:",
-    coursesTitle: "The course",
-    coursesIntro: "Follow the timeline of the course: what happens in every lesson, its goal and what each student achieves.",
-
-    check: {
-      questions: [
-        { tag: "Vibe Coding", q: "What does each student have at the end of <b>Lesson 1</b>?",
-          o: ["A runner split into HTML, CSS and JavaScript tabs",
-              "A working runner game, published in Sparks as V1",
-              "A finished game page with a cover and its rules",
-              "A runner with their own background and obstacles"],
-          a: 1, why: "Lesson 1: a runner that works (jump, obstacles, score, Game Over, Restart), one bug fixed with AI, published as V1." },
-        { tag: "Vibe Coding", q: "In which lesson do students split the code into HTML, CSS and JavaScript?",
-          o: ["Lesson 1, before the first prompt to the AI helper",
-              "Lesson 2, together with the new start screen",
-              "Lesson 3, together with their own drawn hero",
-              "Lesson 5, while preparing the final game page"],
-          a: 2, why: "Lesson 3 “Style, Structure and Your Hero”: three tabs, a colour changed by hand in CSS and their own hero.png in the game." },
-        { tag: "Vibe Coding", q: "What do students add to their runner in <b>Lesson 2</b>?",
-          o: ["A new mechanic, growing speed and a start screen",
-              "Their own drawn background and picture obstacles",
-              "A cover, a description and the rules of the game",
-              "Their own graphics, music and sound effects too"],
-          a: 0, why: "Lesson 2 “Prompts and New Features”: one new mechanic, a speed that grows and an interface — V2 is published as a new project." },
-        { tag: "Vibe Coding", q: "What is the bonus lesson “Assemble your game” for?",
-          o: ["Repeating the favourite lesson of the whole course",
-              "A final exam that students must pass to finish",
-              "Playing and rating the games of other students",
-              "Adding their own graphics and sounds to the game"],
-          a: 3, why: "For students who also took Pixel Art and Sound Design: their own graphics, music and sounds go into their runner." }
-      ]
-    }
-  },
-
-  /* ================= MODULE 2 ================= */
-  m2: {
-    videos: [
-      { icon: "📚", section: "Study the material before the lesson",
-        title: "Where the lesson material is and how to read it",
-        text: "Before every lesson, study it in the BO: open the course, go to the lesson’s assignments and read the <b>Teacher notes</b> of every card. This video shows you the whole path.",
-        list: ["The course in the BO and its ID.", "The lesson’s cards (assignments): they are the lesson content.", "The Teacher notes inside each card — only you see them. The first card has the notes for the whole lesson."],
-        showIds: true,
-        url: "https://drive.google.com/file/d/1J5o9lLyBX-5wH3kHU5VeR70XREA_YDKr/preview" },
-      { icon: "⚡", section: "Know Kodland Sparks",
-        title: "How Kodland Sparks works",
-        text: "To deliver an excellent lesson you need to know <b>Kodland Sparks</b>: the platform where students build in the Studio, talk to the AI helpers, publish their work and build their project page. In this short video you’ll learn how to use it.",
-        url: "https://drive.google.com/file/d/1u5o_igOwtIGBLedXGWH4eNktCBqx7Onf/preview" },
-      { icon: "🌟", section: "An excellent lesson in action",
-        title: "Watch an excellent lesson",
-        text: "To deliver an excellent lesson, watch one. Here you’ll see everything from this training in action: the structure of the lesson, the questions, the feedback and the activities on the platform.",
-        /* [title, Google Drive /preview link] */
-        note: "⏩ You don’t need to watch the whole lesson: review the parts that help you understand its <b>structure</b> — the opening, an activity, the closing.",
-        examples: [["🤖 A Vibe Coding lesson", ""]] }
-    ],
-    /* Interactive activities (short), shown inside “Study the material before the lesson” */
-    activities: {
-      title: "🧩 The interactive activities of the cards",
-      intro: "Each student works in <b>their own copy</b> of every card. Some activities save the result on their own; others reach you only when the student clicks <b>Submit</b>.",
-      auto: { title: "✅ Saved automatically", text: "The score is recorded as soon as the student answers. A mistake? The ↻ Redo icon.", items: ["🔘 Choice questions", "🔢 Put in order", "🔗 Match the pairs", "🖐️ Drag and drop", "☑️ Check lists"] },
-      send: { title: "📤 Needs Submit", text: "If the student leaves the card without clicking Submit, the work is not handed in.", items: ["🔗 Links to Sparks", "✍️ Prompts and texts", "📎 Files"] },
-      videos: [
-        { src: "../images/result_good_EM.mp4", tag: "✅ Saved automatically", cls: "ok", cap: "The result appears in the top-right corner." },
-        { src: "../images/result_bad_EM.mp4", tag: "🔁 A wrong answer", cls: "ok", cap: "The student clicks ↻ Redo and tries again." },
-        { src: "../images/send_bottom.mp4", tag: "📤 Submit", cls: "ko", cap: "Links, texts and files: always click Submit." }
-      ],
-      tip: "<b>Publishing in Sparks and pasting the link are two different steps.</b> Students publish their game, then paste the link in the card and click <b>Submit</b> — from <b>their own</b> platform."
-    },
-    keysTitle: "Keys to an amazing lesson",
-    keysIntro: "Keep these in mind in every lesson:",
-    keys: [
-      ["🧱", "Don’t skip parts of the lesson", "Opening, every card, closing and homework. The structure is what takes students to the result.", "#cdf24a"],
-      ["❓", "Ask before you move on", "Before each activity, ask a confirmation question: “What will you test first?”, “What do you think will happen?”", "#62d9ff"],
-      ["💬", "Give constructive feedback", "Name + what worked + one tip. Specific, never comparing students: “Alex, your robot jumps clearly. Tip: faster lasers.”", "#ff8fd0"],
-      ["📤", "Students submit from their platform", "Students complete the interactive activities and click Submit from their own platform — not only from yours.", "#ffd34d"],
-      ["🚀", "Get them excited for next time", "Close with a teaser of the next lesson: what they’ll build and why it’s cool.", "#4ade80"]
-    ],
-    check: {
-      title: "Module check: Lesson 1",
-      intro: "To prove you know how to access the content, open the BO of the course ({region}) and go to <b>Lesson 1</b>. Answer the 5 questions while you read it: all of them are about the <b>first lesson</b>.",
-      questions: [
-        { tag: "Vibe Coding · Lesson 1", q: "Which AI writes the code of the game for the student?",
-          o: ["The AI mentor panel inside the Studio", "The AI helper Aiko, in a separate tab", "ChatGPT, opened in a new browser tab", "The tutor, pasting it in the HTML tab"],
-          a: 1, why: "Aiko writes code but doesn’t see the project: the student copies code in and pastes the answer back. The AI mentor sees the code and explains, but doesn’t write it. No outside AI in this course." },
-        { tag: "Vibe Coding · Lesson 1", q: "Which are the five parts of a good prompt, and what does each one say?",
-          o: ["Role: who the AI is · Task: what to make · Style: how it looks · Limits: what not to do · Format: what the answer looks like",
-              "Role: who plays it · Task: how hard it is · Style: which hero · Limits: how long it is · Format: which device it runs on",
-              "Idea: what game it is · Task: what to code · Style: the colours · Rules: how to win · Test: which bug to look for first",
-              "Role: who the AI is · Goal: what to learn · Design: the music · Limits: how many lines · Format: which language to use"],
-          a: 0, why: "Role (who the AI should be), task (what to make), style (how it should look), limits (what the AI must not do) and format (what the answer should look like)." },
-        { tag: "Vibe Coding · Lesson 1", q: "The game has a bug. Which request does the student send to Aiko?",
-          o: ["<code class=\"tpl\">My runner game has a bug.<br>I did: [what you did]<br>I want: [a new feature]<br>What I see: [what is on the screen]<br>Fix all you can and change what you need. Send only the new part.<br>Here is my code:</code>",
-              "<code class=\"tpl\">My runner game has a bug.<br>I did: [what you did]<br>I expected: [what should happen]<br>What happened: [what really happened]<br>Fix only this bug. Don’t change anything else. Send the full code.<br>Here is my code:</code>",
-              "<code class=\"tpl\">My runner game is broken.<br>The problem: [what is wrong]<br>The cause: [which line is wrong]<br>What I tried: [what you changed]<br>Rewrite the whole game in a new style. Send the full code.<br>Here is my code:</code>",
-              "<code class=\"tpl\">Fix my runner game, please.<br>What I like: [what works well]<br>What I hate: [what doesn’t work]<br>What I want: [how it should look]<br>Add two new features too. Change anything you want.<br>Here is my code:</code>"],
-          a: 1, why: "“I did… I expected… What happened…”, then “Fix only this bug. Don’t change anything else. Send the full code.” and the code. Fixing the first bug is never cut." },
-        { tag: "Vibe Coding · Lesson 1", q: "Which visibility does the student choose when publishing V1?",
-          o: ["Public, so the game goes to the main feed", "Friends only, so classmates can play it", "Only me, as Sparks picks Public first", "Private link, shared only with the tutor"],
-          a: 2, why: "Only me. Sparks picks Public first, so the student changes it. The name ends with V1 and the link goes in the card." },
-        { tag: "Vibe Coding · Lesson 1", q: "Aiko doesn’t answer, or the daily AI limit is over. What does the student do?",
-          o: ["Asks ChatGPT to write the code of the game", "Pastes the ready runner code from a toggle", "Waits for the tutor to write the whole game", "Skips to the homework and plays other games"],
-          a: 1, why: "The ready runner code is in a toggle of the main card: the student pastes it into the HTML tab and goes on like everybody." }
-      ]
-    }
+  intro: {
+    kicker: "Coding & Technology stream",
+    title: "Get ready to teach Vibe Coding",
+    lead: "You already know how a lesson in the BO works and how Kodland Sparks works: you learned it in the EM core training. Here you get to know the <b>Vibe Coding</b> mini-course lesson by lesson, see its real lesson material, and prepare Lesson 1 directly in the BO.",
+    meta: ["⏱ About 60 min, with Lesson 1 self-study", "6 steps", "2 module checks", "After the EM core training"],
+    outcomes: [
+      "Know what students build in Vibe Coding and their final project",
+      "Know every lesson: what happens, its goal and what students leave with",
+      "Remember where the lesson material is and how students use Kodland Sparks",
+      "Know how a parallel Vibe Coding lesson is led",
+      "Have Lesson 1 studied in the BO, and a checklist to keep the quality of every lesson"
+    ]
   },
 
   /* ================= THE COURSE ================= */
-  courses: [
-    {
-      id: "vibe", icon: "🤖", name: "Vibe Coding", label: "Coding & Technology course",
-      tagline: "Build a runner game with AI — and learn how coding with AI works.",
-      facts: [["Lessons", "5 × 60 min + bonus"], ["Level", "Beginner — no coding experience"], ["Tools", "Studio in Kodland Sparks · AI helper Aiko · AI mentor"], ["Code", "HTML · CSS · JavaScript"]],
+  courses: {
+    vibe: {
+      icon: "🤖", name: "Vibe Coding",
       bo: { uk: "2149", usa: "2192", apac: "" /* APAC: ID pending */ },
       lessons: [
         { title: "Your First Runner with AI", meta: "60 min · 11 cards + homework",
@@ -252,5 +131,247 @@ window.MT = {
         goal: "Bring three courses together in one game.",
         result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." }
     }
-  ]
+  },
+
+  steps: [
+    /* ================= 1 ================= */
+    { id: "vibe-meet", g: "🤖 Vibe Coding", t: "Meet the course", k: "6 min",
+      bridge: "Let’s meet <b>Vibe Coding</b>: what it is about, and what every student has at the end.",
+      exp: [
+        { t: "html", html: "<div class=\"goal\">🏁 By the end: their own runner game, built with AI and published on a project page in Kodland Sparks.</div>" },
+        { t: "facts", items: ["5 × 60 min + bonus", "Beginner — no coding experience", "Parallel lessons", "Studio in Kodland Sparks", "AI helper Aiko · AI mentor", "HTML · CSS · JavaScript"] },
+        { t: "html", html: "<p>Students build their <b>first runner game with AI</b> and learn how coding with AI works. They learn to write <b>clear prompts</b> that the AI turns into code, and they add new features to the game.</p><p>There is <b>no need to learn syntax</b>: students test the result, describe the bug and ask the AI to fix it. Everything happens in the <b>Studio of Kodland Sparks</b>. By the end, each student has a game with their own style, hero and world, split into <b>HTML, CSS and JavaScript</b>, and a project page in Sparks.</p><p><b>By the end of the course, students can:</b></p><ul><li>Write clear prompts and split a big task into small ones.</li><li>Build a working browser game with AI: jump, obstacles, score, Game Over and Restart.</li><li>Find bugs and fix them by talking to the AI.</li><li>Understand what HTML, CSS and JavaScript do.</li><li>Publish the game and build a project page in Sparks.</li></ul>" }
+      ],
+      ex: [
+        { t: "html", html: "<p><b>What students make:</b> one big project that grows every lesson — <b>their own runner game</b>. It is published as a new version after each lesson (V1, V2, V3, V4), gets <b>their own hero and game world</b>, and ends as <b>a finished game with its own page in Sparks</b>. In the bonus lesson, students who also took Pixel Art and Sound Design put <b>their own graphics and sounds</b> into the same game.</p><p><b>Real student projects</b> — open them to see what your students can reach:</p>" },
+        { t: "projects", items: [
+          { title: "Crystal Dash — 16-bit Runner", desc: "A retro runner with coins, obstacles, difficulty levels and new worlds to unlock.", href: "https://portfolio.kodland.org/DeBohpodast/cmrn729cf004mqv3fp20b1em3" },
+          { title: "Game 3 Web", desc: "A runner built around clear menus, that can even switch between languages.", href: "https://portfolio.kodland.org/DeBohpodast/cmrn7ywpd007yqv3fvuanrprs" }
+        ]}
+      ],
+      sub: { ex: "What students make" },
+      you: [
+        { t: "check", id: "vibe-course", title: "Module check: the course and its final project",
+          intro: "Five questions about the course and what students make. You need {pct}%.",
+          questions: [
+            { q: "What is the final project of Vibe Coding?",
+              o: ["A set of pixel graphics for a game, on one page",
+                  "Their own runner game, with a page in Sparks",
+                  "A website about the student’s favourite hobby",
+                  "A video that explains how a runner game works"],
+              a: 1 },
+            { q: "Who writes the code of the game?",
+              o: ["The student, line by line, after learning the syntax",
+                  "The tutor, who shares the code in the chat",
+                  "The AI, from the student’s prompts; the student tests it",
+                  "Nobody: students only change a ready-made game"],
+              a: 2 },
+            { q: "How does the runner grow during the course?",
+              o: ["A new version after each lesson: V1, V2, V3, V4",
+                  "Students start a new game in every lesson",
+                  "It stays the same: only the music changes",
+                  "It is only built in the last two lessons"],
+              a: 0 },
+            { q: "What is on the page of the final game in Sparks?",
+              o: ["Only the code, for the tutor to check it",
+                  "A video of the student playing the game",
+                  "The prompts the student wrote in class",
+                  "A cover and a description with the rules"],
+              a: 3 },
+            { q: "What do students add in the bonus lesson “Assemble your game”?",
+              o: ["Their own graphics and sounds from the other courses",
+                  "A second game, built from zero with the AI",
+                  "A multiplayer mode to play with friends",
+                  "A final exam about HTML, CSS and JavaScript"],
+              a: 0 }
+          ]}
+      ],
+      key: "One game that grows every lesson, from V1 to a finished game page in Sparks." },
+
+    /* ================= 2 ================= */
+    { id: "vibe-lessons", g: "🤖 Vibe Coding", t: "The course, lesson by lesson", k: "12 min",
+      bridge: "Now walk through the lessons, so you always know where your students are and where they are going.",
+      exp: [
+        { t: "timeline", c: "vibe" }
+      ],
+      ex: [
+        { t: "html", html: "<p>This is the <b>real material</b> of every lesson, as it is in the BO. Choose a lesson, move card by card with ‹ ›, and switch between <b>your view</b> (with the Teacher notes) and <b>the student’s view</b>.</p>" },
+        { t: "lessons", c: "vibe", cap: "Card 1 of every lesson has the notes for the whole lesson: the main result, the lesson route, “Short on time” and “If the tech fails”." }
+      ],
+      sub: { ex: "The real material of every lesson" },
+      you: [
+        { t: "quiz", qs: [
+          { q: "What does each student have at the end of <b>Lesson 1</b>?",
+            o: ["A runner split into HTML, CSS and JavaScript tabs",
+                "A working runner game, published in Sparks as V1",
+                "A finished game page with a cover and its rules",
+                "A runner with their own background and obstacles"],
+            a: 1, why: "A runner that works (jump, obstacles, score, Game Over, Restart), one bug fixed with AI, published as V1." },
+          { q: "What do students add to their runner in <b>Lesson 2</b>?",
+            o: ["A new mechanic, growing speed and a start screen",
+                "Their own drawn background and picture obstacles",
+                "A cover, a description and the rules of the game",
+                "Their own graphics, music and sound effects too"],
+            a: 0, why: "V2 is published as a new project; V1 stays in the portfolio." },
+          { q: "In which lesson do students split the code into HTML, CSS and JavaScript?",
+            o: ["Lesson 1, before the first prompt to the AI helper",
+                "Lesson 2, together with the new start screen",
+                "Lesson 3, together with their own drawn hero",
+                "Lesson 5, while preparing the final game page"],
+            a: 2, why: "“Style, Structure and Your Hero”: three tabs, a colour changed by hand in CSS and their own hero.png." },
+          { q: "What is the goal of <b>Lesson 4</b>, “The World of Your Game”?",
+            o: ["Add a game world without breaking the mechanics",
+                "Write the rules of the game on its Sparks page",
+                "Learn the five parts of a good prompt for the AI",
+                "Play and review the games of other students"],
+            a: 0, why: "A background and picture obstacles, and the mechanics tested after each change." }
+        ]}
+      ],
+      key: "Each lesson adds one piece to the same game: you always know what comes next." },
+
+    /* ================= 3 ================= */
+    { id: "vibe-tools", g: "🤖 Vibe Coding", t: "Tools and platform", k: "8 min",
+      bridge: "You learned both tools in the EM core training. Here is a short reminder, with the videos, before you teach Vibe Coding.",
+      exp: [
+        { t: "callout", kind: "tip", e: "🎓", html: "<b>Already covered in the EM core training.</b> The lesson material lives in the BO, and students create in Kodland Sparks. This is only a quick reminder: watch the videos again if you don’t remember how to get in." },
+        { t: "qa", cols: 2, items: [
+          ["📚 The lesson manual is in the BO", "No Wiki and no slides. Open the course of your group in the BO, then the lesson: its cards <b>are</b> the lesson. Your guide is in the <b>Teacher notes</b> of each card, and card 1 has the notes for the whole lesson. Always check the <b>course ID</b> of your group."],
+          ["⚡ Students build in Kodland Sparks", "The game is made in the <b>Studio</b>, in a <b>Web page — JavaScript</b> project. Students sign in with <b>Sign in with Kodland</b>; you use your own tutor credentials. Publishing is <b>not</b> handing in: the link goes in the card, then <b>Submit</b>."]
+        ]},
+        { t: "html", html: "<p><b>Only in Vibe Coding:</b></p><ul><li><b>Two kinds of AI.</b> The <b>AI helper Aiko</b> is a separate tab: it writes code but doesn’t see the project, so the student copies the code into the request and pastes the answer back. The <b>AI mentor</b> is the panel in the Studio: it sees the code and explains where the error is, but doesn’t write it.</li><li><b>No outside AI</b> (ChatGPT, Gemini and others) in this course.</li><li>A student has <b>3 Studio slots</b> for all programs, plus the Draft. The runner lives in one slot for the whole course. Never clear a slot with a work that is not published.</li></ul>" }
+      ],
+      ex: [
+        { t: "video", src: "https://drive.google.com/file/d/1J5o9lLyBX-5wH3kHU5VeR70XREA_YDKr/preview", title: "Where the lesson material is and how to read it" },
+        { t: "ids", cs: ["vibe"] },
+        { t: "video", src: "https://drive.google.com/file/d/1u5o_igOwtIGBLedXGWH4eNktCBqx7Onf/preview", title: "How Kodland Sparks works" }
+      ],
+      sub: { ex: "Two short reminders" },
+      you: [
+        { t: "check", id: "vibe-prep", sort: true, title: "To do, or not to do?",
+          intro: "Which of these do you do to prepare a Vibe Coding lesson and to use Kodland Sparks, and which do you never do? Sort every item, then check: you see the result at the end. You need {pct}%.",
+          o: ["✅ I do it", "❌ I don’t do it"],
+          fail: "❌ {right}/{total} correct. Review the reminders above and try again.",
+          questions: [
+            { q: "Check the course ID of my group before I study the lesson", a: 0 },
+            { q: "Look for the lesson manual in the Wiki", a: 1 },
+            { q: "Read card 1 and the Teacher notes of every card in the BO", a: 0 },
+            { q: "Prepare slides to present the lesson", a: 1 },
+            { q: "Sign in to Sparks with the test student and make an empty Web page — JavaScript project", a: 0 },
+            { q: "Give my own tutor credentials to a student who can’t sign in", a: 1 },
+            { q: "Open Aiko and send one short request before the lesson", a: 0 },
+            { q: "Let a student use ChatGPT when Aiko doesn’t answer", a: 1 },
+            { q: "Remind students: publish, paste the link in the card, Submit", a: 0 },
+            { q: "Clear a student’s slot that has a work that is not published", a: 1 }
+          ]}
+      ],
+      key: "The lesson is in the BO, the game is built in Sparks — and publishing is not handing in." },
+
+    /* ================= 4 ================= */
+    { id: "vibe-teach", g: "🤖 Vibe Coding", t: "Teaching it well", k: "8 min",
+      bridge: "Vibe Coding lessons are <b>parallel</b>. Here is how you lead one, and the habits that make the difference.",
+      exp: [
+        { t: "html", html: "<p><b>A parallel lesson.</b> You work with several students at once, and they don’t see each other. For the student, it is a self-paced lesson with you: the cards guide the work, and you come to them.</p>" },
+        { t: "qa", cols: 2, items: [
+          ["⏱ Up to 5 minutes with you", "Hello, the goal, the student signs in to Sparks. Give each student <b>a clock time</b>: their start + 44 minutes. At that time the student goes to the never-cut cards and to card 10 with the game as it is."],
+          ["🧒 The student alone", "The cards take the student from the empty project to the published V1. There are no checkpoints where the student waits for you: they check their work with check lists, short tests and the game itself."],
+          ["📞 A call comes first", "A student called you: go as soon as you are free. Several need you at once? A call first, then the student who waited longest."],
+          ["👀 Visit every ~10 minutes", "Even if nobody called: look at the screen, say their name, give <b>one specific piece of praise</b>."],
+          ["🚫 Never cut", "The bug fix in card 8, publishing and the homework. When time runs out, card 9 goes first."],
+          ["🏁 The last 5 minutes with you", "The show: play the game with the student. Feedback: <b>name + what worked + one tip</b>. Don’t compare with other students. Then the coins and the homework."]
+        ]},
+        { t: "html", html: "<p><b>Habits of a Vibe Coding tutor</b></p><ul><li>When a student says “the AI broke the game”, don’t fix the code for them: ask <b>what prompt they wrote</b>, and help them make it clearer or split the task into smaller steps.</li><li>Remind them to <b>test every change</b> before asking for the next one — it is the core habit of the course.</li><li><b>Aiko writes, the AI mentor explains.</b> Aiko doesn’t answer, or the daily AI limit is over? The ready runner code is in a toggle of card 7.</li></ul>" },
+        { t: "keys", items: [
+          ["🧱", "Don’t skip parts of the lesson", "Opening, every card, closing and homework: the structure takes students to the result."],
+          ["💬", "Give specific feedback", "Name + what worked + one tip. Never compare students."],
+          ["📤", "Students submit from their platform", "They do the activities and click Submit themselves."],
+          ["🚀", "Get them excited for next time", "Close with one sentence about what they’ll build next lesson."]
+        ]}
+      ],
+      ex: [
+        { t: "soon", title: "A Vibe Coding lesson in action" }
+      ],
+      sub: { ex: "A real lesson of the course" },
+      you: [
+        { t: "quiz", qs: [
+          { q: "You are about to visit Ana when Leo calls you. What do you do?",
+            o: ["Visit Ana first: the visit was planned",
+                "Go to Leo: a call comes before a visit",
+                "Tell Leo to wait until the closing"],
+            a: 1, why: "A call comes before a visit. Then the student who waited longest." },
+          { q: "A student says: “The AI broke the game!” What do you do?",
+            o: ["Fix the code for them so they don’t fall behind",
+                "Ask what prompt they wrote and help make it clearer",
+                "Tell them to start a new project from the beginning"],
+            a: 1, why: "The course teaches clear prompts and small steps, not syntax." },
+          { q: "It is the student’s clock time and the game isn’t finished. What happens?",
+            o: ["They go to the never-cut cards and publish what they have",
+                "They stay on the card until the game is perfect",
+                "They skip publishing and do it as homework"],
+            a: 0, why: "Never cut: the bug fix, publishing and the homework." }
+        ]}
+      ],
+      key: "Calls first, a visit every 10 minutes, and feedback with a name and one tip." },
+
+    /* ================= 5 ================= */
+    { id: "vibe-prepare", g: "🤖 Vibe Coding", t: "Prepare Lesson 1", k: "20 min",
+      bridge: "You know the course. Now study Lesson 1 in the real BO, exactly as you will before every lesson.",
+      exp: [
+        { t: "boLink", c: "vibe" },
+        { t: "html", html: "<ol class=\"do\"><li>Open the course in the BO, with the button above.</li><li>Open <b>Lesson 1</b> and read <b>card 1</b>: the plan of the whole lesson.</li><li>Go through every card with its Teacher notes.</li><li>Sign in to Sparks with the test student and do the main task once, as a student would.</li></ol>" }
+      ],
+      you: [
+        { t: "check", id: "vibe-l1", title: "Module check: Lesson 1",
+          intro: "Answer while you read Lesson 1 in the BO: all the questions are about the <b>first lesson</b>. You need {pct}%.",
+          fail: "❌ {right}/{total} correct. Look for the answers in Lesson 1 in the BO and try again.",
+          questions: [
+            { q: "Which AI writes the code of the game for the student?",
+              o: ["The AI mentor panel inside the Studio", "The AI helper Aiko, in a separate tab", "ChatGPT, opened in a new browser tab", "The tutor, pasting it in the HTML tab"],
+              a: 1 },
+            { q: "Which are the five parts of a good prompt, and what does each one say?",
+              o: ["Role: who the AI is · Task: what to make · Style: how it looks · Limits: what not to do · Format: what the answer looks like",
+                  "Role: who plays it · Task: how hard it is · Style: which hero · Limits: how long it is · Format: which device it runs on",
+                  "Idea: what game it is · Task: what to code · Style: the colours · Rules: how to win · Test: which bug to look for first",
+                  "Role: who the AI is · Goal: what to learn · Design: the music · Limits: how many lines · Format: which language to use"],
+              a: 0 },
+            { q: "The game has a bug. Which request does the student send to Aiko?",
+              o: ["<code class=\"tpl\">My runner game has a bug.<br>I did: [what you did]<br>I want: [a new feature]<br>What I see: [what is on the screen]<br>Fix all you can and change what you need. Send only the new part.<br>Here is my code:</code>",
+                  "<code class=\"tpl\">My runner game has a bug.<br>I did: [what you did]<br>I expected: [what should happen]<br>What happened: [what really happened]<br>Fix only this bug. Don’t change anything else. Send the full code.<br>Here is my code:</code>",
+                  "<code class=\"tpl\">My runner game is broken.<br>The problem: [what is wrong]<br>The cause: [which line is wrong]<br>What I tried: [what you changed]<br>Rewrite the whole game in a new style. Send the full code.<br>Here is my code:</code>",
+                  "<code class=\"tpl\">Fix my runner game, please.<br>What I like: [what works well]<br>What I hate: [what doesn’t work]<br>What I want: [how it should look]<br>Add two new features too. Change anything you want.<br>Here is my code:</code>"],
+              a: 1 },
+            { q: "Which visibility does the student choose when publishing V1?",
+              o: ["Public, so the game goes to the main feed", "Friends only, so classmates can play it", "Only me, as Sparks picks Public first", "Private link, shared only with the tutor"],
+              a: 2 },
+            { q: "Aiko doesn’t answer, or the daily AI limit is over. What does the student do?",
+              o: ["Asks ChatGPT to write the code of the game", "Pastes the ready runner code from a toggle", "Waits for the tutor to write the whole game", "Skips to the homework and plays other games"],
+              a: 1 }
+          ]}
+      ],
+      key: "You don’t need to remember everything: you need to know <b>where it is</b> in the notes." },
+
+    /* ================= 6 ================= */
+    { id: "quality", t: "Your quality checklist", k: "2 min",
+      bridge: "Last step! Keep this checklist for every lesson: it is what keeps the quality of your lessons high.",
+      exp: [
+        { t: "html", html: "<p>Before <b>every</b> lesson, not only Lesson 1, do the same routine: the course ID, card 1, every card, the main task yourself. Tick each line when it is true for you.</p>" }
+      ],
+      you: [
+        { t: "checks", items: [
+          "📚 I study every lesson in the BO before I teach it: card 1 first, then the Teacher notes of every card",
+          "🔎 I check that the course ID is the one of my group",
+          "🤖 I do the main task myself once, in Sparks, with the test student",
+          "⏰ In the opening I give each student their clock time",
+          "📞 I answer calls first and visit every student about every 10 minutes",
+          "🚫 I never cut the bug fix, publishing or the homework",
+          "💬 In the closing: name + what worked + one tip, never comparing students",
+          "📤 Every student pastes the link in the card and clicks Submit"
+        ]}
+      ],
+      key: "Same routine, every lesson: that is how the quality stays high." }
+  ],
+
+  end: {
+    title: "Training complete. You’re ready! 🎉",
+    lead: "You know Vibe Coding lesson by lesson, and Lesson 1 is studied. Before every next lesson: the course ID, card 1, every card, the main task yourself."
+  }
 };
