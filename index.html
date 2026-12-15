@@ -40,27 +40,29 @@
    VERSION SELECTOR
    - index.html             -> choose the version (region)
    - index.html?region=uk   -> choose the category for that region
-   Each category opens <dir>/index.html?region=<uk|usa|apac> (content/en.js).
+   Each category opens <dir>/index.html?region=<uk|usa|apac|it|pl> (content/en.js; it and pl open content/it.js / pl.js, Coding Courses only).
    ===================================================================== */
 var REGIONS = [
   { key: 'uk',  badge: 'UK', name: 'English', region: 'United Kingdom' },
   { key: 'usa', badge: 'US', name: 'English', region: 'United States' },
-  { key: 'apac', badge: 'APAC', name: 'English', region: 'Asia-Pacific' }
+  { key: 'apac', badge: 'APAC', name: 'English', region: 'Asia-Pacific' },
+  { key: 'it', badge: 'IT', name: 'Italiano', region: 'Italy', lang: 'it' },
+  { key: 'pl', badge: 'PL', name: 'Polski', region: 'Poland', lang: 'pl' }
 ];
 var CATS = [
-  { dir: 'Creative_Courses', icon: '🎨', name: 'Creative Courses',            courses: 'Sound Design · Pixel Art' },
-  { dir: 'Coding_Courses',   icon: '💻', name: 'Coding & Technology Courses', courses: 'Vibe Coding' }
+  { dir: 'Creative_Courses', icon: '🎨', name: 'Creative Courses',            courses: 'Sound Design · Pixel Art', regions: ['uk','usa','apac'] },
+  { dir: 'Coding_Courses',   icon: '💻', name: 'Coding & Technology Courses', courses: 'Vibe Coding', regions: ['uk','usa','apac','it','pl'] }
 ];
 var $ = function(id){ return document.getElementById(id); };
-var m = location.search.match(/[?&]region=(uk|usa|apac)/i);
+var m = location.search.match(/[?&]region=(uk|usa|apac|it|pl)/i);
 document.getElementById('pick').style.gridTemplateColumns = m ? '' : 'repeat(auto-fit,minmax(240px,1fr))';
 var r = m ? REGIONS.filter(function(x){ return x.key === m[1].toLowerCase(); })[0] : null;
 
 if (r) {
   $('lead').textContent = 'Get ready for your first mini-course lessons. Choose your category.';
   $('region').textContent = 'Version: ' + r.badge + ' · ' + r.region;
-  $('pick').innerHTML = CATS.map(function(c){
-    return '<a href="' + c.dir + '/index.html?region=' + r.key + '"><span class="ic" style="all:unset;font-size:54px;line-height:1">' + c.icon + '</span><b>' + c.name + '</b><p>' + c.courses + '</p><span>Start →</span></a>';
+  $('pick').innerHTML = CATS.filter(function(c){ return c.regions.indexOf(r.key) >= 0; }).map(function(c){
+    return '<a href="' + c.dir + '/index.html?region=' + r.key + (r.lang ? '&lang=' + r.lang : '') + '"><span class="ic" style="all:unset;font-size:54px;line-height:1">' + c.icon + '</span><b>' + c.name + '</b><p>' + c.courses + '</p><span>Start →</span></a>';
   }).join('');
   $('back').hidden = false;
 } else {
