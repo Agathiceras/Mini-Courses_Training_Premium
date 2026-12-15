@@ -15,8 +15,8 @@
 <!-- 1) Texts: content/<lang>.js (?lang=xx, default English). ?region=uk|usa|apac|it|pl changes the course ID and the BO simulator link. ?review=1 = review mode for the team. -->
 <script>
   (function(){
-    var m = location.search.match(/[?&]lang=([a-z-]+)/i);
-    document.write('<script src="content/' + (m ? m[1].toLowerCase() : 'en') + '.js"><\/script>');
+    var m = location.search.match(/[?&]lang=([a-z-]+)/i), rg = location.search.match(/[?&]region=(it|pl)\b/i);
+    document.write('<script src="content/' + (m ? m[1].toLowerCase() : (rg ? rg[1].toLowerCase() : 'en')) + '.js"><\/script>');
   })();
 </script>
 <script>if (!window.EM2) document.write('<script src="content/en.js"><\/script>');</script>
