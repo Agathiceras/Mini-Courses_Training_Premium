@@ -474,3 +474,49 @@ body.sw-on{overflow:hidden}
 .vsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;max-width:860px;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#2a2e3d,#4b2a52);color:#fff;margin-bottom:16px;text-align:center;padding:20px}
 .vsoon span{font-size:46px}.vsoon b{font-family:Unbounded,sans-serif;font-size:18px}.vsoon small{opacity:.8}
 @media(max-width:640px){.task .media,.task .media.right{flex-direction:column}.task .media-img{flex-basis:auto;width:100%}.plinks a{flex-wrap:wrap}.plinks .pl-go{margin-left:0}}
+
+/* ===== round 5: the menu can be hidden, less grey space, thumbnails, BO simulator window, link field ===== */
+.band{padding-left:clamp(10px,2vw,28px);padding-right:clamp(10px,2vw,28px)}
+.wrap{max-width:1680px;grid-template-columns:240px minmax(0,1fr);gap:20px;padding-block:18px 32px}
+body.rail-off .wrap{grid-template-columns:minmax(0,1fr)}
+body.rail-off .rail{display:none}
+.bar-l{display:flex;align-items:center;gap:12px}
+.railtg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #5a6080;border-radius:10px;padding:5px 12px;font-weight:600;font-size:14px;color:#e8eaf1}
+.railtg:hover{background:#3a3f55}
+body.rail-off .railtg{background:var(--lime);color:#14210a;border-color:var(--lime)}
+.bar .chip.rv{background:#ffd9ec;color:#7a1048}
+/* wider content blocks: the page fills the screen; plain text keeps a readable line length */
+.callout,.qa,.ba,.cycle,.steps3,.vid,.bo,.bo-cap,.bgrid,.plinks,.tl,.pcheck,.survey,.vsoon,.routine{max-width:1100px}
+.bo.lesson{max-width:1100px}
+.vid{max-width:1000px}
+/* real student projects with the thumbnail of the game */
+.pthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1100px;margin:6px 0 16px}
+.pthumbs a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-radius:16px;border:1.5px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:0 8px 24px rgba(20,24,40,.08);transition:transform .2s,box-shadow .2s,border-color .2s}
+.pthumbs a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,24,40,.16);border-color:var(--pink)}
+.pt-img{position:relative;display:block;aspect-ratio:600/441;background:#1d2131;overflow:hidden}
+.pt-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-img i{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--lime);color:#14210a;display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pt-t{display:flex;flex-direction:column;gap:2px;padding:12px 16px 14px}
+.pt-t b{font-size:17px}.pt-t small{color:var(--ink2);font-size:14px;line-height:1.45}
+.pt-t .pl-go{margin-top:6px;font-weight:600;color:var(--pink);font-size:14px}
+/* the BO simulator: a full-screen window inside the training, only a small ✕ on top */
+.framewin{position:fixed;inset:0;z-index:80;background:#fff}
+.framewin iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.fw-x{all:unset;cursor:pointer;position:absolute;top:50%;right:0;transform:translateY(-50%);width:34px;height:52px;border-radius:12px 0 0 12px;background:#ec5fa6;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:2}
+.fw-x:hover{width:42px}
+body.sw-on{overflow:hidden}
+/* open answer in a module check (a video link) */
+.pq-in{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff}
+.pq-in:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+@media(max-width:900px){body.rail-off .rail{display:none}.railtg span{display:none}}
+
+/* ===== the content grows with the space: with or without the menu, blocks fill the page ===== */
+.page .callout,.page .qa,.page .ba,.page .cycle,.page .steps3,.page .routine,.page .bo,.page .bo-cap,.page .bgrid,.page .plinks,.page .pthumbs,.page .tl,.page .pcheck,.page .survey,.page .vsoon,.page .clips,.page .simbox,.page .acc,.page .quizx,.page .checks,.page .rh-row,.page .rh-axis,.page .bosim{max-width:none}
+.page .bo.lesson{max-width:none}
+.sec p,.sec ul,ol.do,.goal,.bridge{max-width:100ch}
+.page .vid{max-width:1100px}
+.page .kp{max-width:1100px}
+body.rail-off .page{font-size:18px}
+body.rail-off .sec p,body.rail-off .sec ul,body.rail-off ol.do,body.rail-off .goal,body.rail-off .bridge{max-width:120ch}
+body.rail-off .page .vid{max-width:1300px}
+body.rail-off .task{max-width:900px}

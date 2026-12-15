@@ -41,6 +41,11 @@ window.EM2 = {
     },
     regionLine: "{badge} · {name}",
     changeVersion: "Change version",
+    menu: "Menu",
+    menuHide: "Hide the menu: the content uses the whole screen",
+    menuShow: "Show the menu",
+    reviewMode: "Review mode",
+    reviewTip: "Every step is open and every check is already completed with its right answers, so you can review the content freely. Nothing is saved or sent to the LMS.",
     viewTutor: "👩‍🏫 What you see",
     viewStudent: "🧒 What the student sees",
     tnLabel: "Teacher notes",
@@ -127,8 +132,8 @@ window.EM2 = {
           goal: "Polish and present a complete audio pack.",
           result: "An “Audio pack” section in Sparks — music first, then sounds — each work with a one-line caption, visible to friends or public." }
       ],
-      bonus: { title: "Assemble your game", meta: "60 min · 11 cards + homework",
-        happens: "For students who took Pixel Art, Sound Design and Vibe Coding: they open their Vibe Coding runner and put in their own graphics, music and sound effects.",
+      bonus: { title: "Assemble your game", meta: "Self-study · at home",
+        happens: "This is a <b>bonus lesson</b> for your students, where they bring together everything they learned in the mini-courses. It is a <b>self-study lesson</b>, so <b>you don’t teach it</b>: students take it at home. Those who took Pixel Art, Sound Design and Vibe Coding open their Vibe Coding runner and put in their own graphics, music and sound effects.",
         goal: "Bring three courses together in one game.",
         result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." }
     },
@@ -157,8 +162,8 @@ window.EM2 = {
           goal: "Present a consistent set of game graphics.",
           result: "A “Runner graphics” section in Sparks with all their works, each visible to friends or public, with a short description." }
       ],
-      bonus: { title: "Assemble your game", meta: "60 min · 11 cards + homework",
-        happens: "For students who took Pixel Art, Sound Design and Vibe Coding: they open their Vibe Coding runner and put in their own graphics, music and sound effects.",
+      bonus: { title: "Assemble your game", meta: "Self-study · at home",
+        happens: "This is a <b>bonus lesson</b> for your students, where they bring together everything they learned in the mini-courses. It is a <b>self-study lesson</b>, so <b>you don’t teach it</b>: students take it at home. Those who took Pixel Art, Sound Design and Vibe Coding open their Vibe Coding runner and put in their own graphics, music and sound effects.",
         goal: "Bring three courses together in one game.",
         result: "The runner with their own graphics, music and sounds, all mechanics working, published with a description of which course gave what." }
     }

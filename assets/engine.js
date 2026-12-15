@@ -32,6 +32,10 @@
 
   /* ---------- developer mode: locked to ?dev=1 ---------- */
   const DEV_ALLOWED = /[?&]dev=1(&|#|$)/.test(location.search);
+  /* ---------- review mode (?review=1): for the team that reviews the content ----------
+     Every step is open and every check is already completed with its right answers.
+     Nothing is saved, nothing is sent to the LMS or to the survey Sheet. */
+  const REVIEW = window.TRAINING_REVIEW === true || C.review === true || /[?&]review=1(&|#|$)/.test(location.search);   // window.TRAINING_REVIEW (index.html): review mode for everyone
 
   /* ---------- safe storage ---------- */
   const KEY = 'em2-training-' + C.id;
@@ -53,7 +57,7 @@
     get(){ let best = this.mem;
       [() => localStorage, () => sessionStorage].forEach(f => { try { const v = JSON.parse(f().getItem(KEY) || 'null'); if (v) best = merge(best, v); } catch(e){} });
       return best; },
-    set(v){ v.t = Date.now();
+    set(v){ if (REVIEW) return; v.t = Date.now();
       try { this.mem = JSON.parse(JSON.stringify(v)); } catch(e){}
       let s = ''; try { s = JSON.stringify(v); } catch(e){ return; }
       try { localStorage.setItem(KEY, s); } catch(e){}
@@ -76,6 +80,16 @@
     if (b.t === 'survey') SURVEYS[b.id] = b;
   })));
   if (SV.start) SURVEYS.start = SV.start;
+  // Review mode: start from a fully completed training (memory only)
+  if (REVIEW){
+    S = blank();
+    STEPS.forEach(st => { S.seen[st.id] = true; SECS.forEach(k => (st[k] || []).forEach((b, i) => {
+      if (b.flag) S.flags[b.flag] = true;
+      if (b.t === 'quiz') b.qs.forEach((q, j) => S.quiz[st.id + '.' + k + i + '.' + j] = true);
+      if (b.t === 'checks') b.items.forEach((x, j) => S.ticks[st.id + '.' + j] = true); })); });
+    Object.values(CHECKS).forEach(b => { S.checks[b.id] = { ans:b.questions.map(q => q.input ? (q.sample || 'https://…') : q.survey ? 0 : q.a), checked:true, score:100, pass:true, best:100 }; });
+    Object.keys(SURVEYS).forEach(id => S.survey[id] = { survey:id, review:true });
+  }
 
   /* ---------- what "solved" means for each block ---------- */
   function blockDone(b){
@@ -92,7 +106,7 @@
   const complete = () => startDone() && STEPS.every(stepDone);
   // P index → can it be opened?
   function unlocked(i){
-    if (S.dev || i === 0) return true;
+    if (S.dev || REVIEW || i === 0) return true;
     if (!startDone()) return false;
     for (let j = 1; j < i && j <= STEPS.length; j++) if (!stepDone(P[j])) return false;
     return true;
@@ -103,11 +117,11 @@
 
   /* ---------- LMS bridge ---------- */
   const inFrame = (() => { try { return window.parent && window.parent !== window; } catch(e){ return true; } })();
-  let completedSent = false, popShown = complete();
+  let completedSent = false, popShown = complete() || REVIEW;
   function lms(event, extra){
-    if (!inFrame || S.dev) return;
+    if (!inFrame || S.dev || REVIEW) return;
     try { window.parent.postMessage(Object.assign({ source:'kodland-training', training:C.id, lang:C.lang || 'en', event,
-      progress:Math.round(nDone() / total() * 100), done:nDone(), total:total(), score:score() }, extra || {}), '*'); } catch(e){}
+      progress:Math.round(nDone() / total() * 100), done:nDone(), total:total(), score:score(), links:S.links || {} }, extra || {}), '*'); } catch(e){}
   }
   function save(){
     STORE.set(S); lms('progress');
@@ -118,9 +132,15 @@
 
   /* ---------- skeleton ---------- */
   document.title = C.title; document.documentElement.lang = C.lang || 'en';
-  $('#app').innerHTML = `<div class="band bar"><span class="logo">kodland</span><span class="bar-r">${RN.badge ? `<a class="chip rg" href="../index.html" title="${esc(U.changeVersion || '')}">${fill(U.regionLine, RN)}</a>` : ''}<span class="chip">${C.chip || ''}</span></span></div>
+  $('#app').innerHTML = `<div class="band bar"><span class="bar-l"><button class="railtg" data-act="railTg" aria-label="${esc(U.menuHide || 'Menu')}">☰ <span>${U.menu || 'Menu'}</span></button><span class="logo">kodland</span></span><span class="bar-r">${REVIEW ? `<span class="chip rv" title="${esc(U.reviewTip || '')}">👀 ${U.reviewMode || 'Review mode'}</span>` : ''}${RN.badge ? `<a class="chip rg" href="../index.html" title="${esc(U.changeVersion || '')}">${fill(U.regionLine, RN)}</a>` : ''}<span class="chip">${C.chip || ''}</span></span></div>
     <main class="band"><div class="wrap"><aside class="rail" id="rail"></aside><article class="page" id="page"></article></div></main>
     <footer class="foot">${C.footer || ''}${DEV_ALLOWED ? ` · <a href="#" data-act="dev">${U.devLink}${S.dev ? ' (on)' : ''}</a>${S.dev ? ` · <a href="#" data-act="devAll">${U.devAll}</a>` : ''}` : ''}</footer>`;
+
+  // The menu (rail) can be hidden so the content uses the whole screen; the choice is remembered
+  const RAILKEY = 'em2-rail-off';
+  const setRail = off => { document.body.classList.toggle('rail-off', off); try { localStorage.setItem(RAILKEY, off ? '1' : '0'); } catch(e){}
+    const b = $('.railtg'); if (b){ b.setAttribute('aria-pressed', off ? 'true' : 'false'); b.title = off ? (U.menuShow || '') : (U.menuHide || ''); } };
+  try { setRail(localStorage.getItem(RAILKEY) === '1'); } catch(e){ setRail(false); }
 
   const P = [{ id:'intro', type:'intro', t:U.welcome }, ...STEPS, { id:'end', type:'end', t:U.done }];
   let cur = 0;
@@ -174,8 +194,10 @@
   B.facts = b => `<div class="facts">${b.items.map(f => `<span>${f}</span>`).join('')}</div>`;
   B.build = b => `<div class="bgrid">${b.items.map(x => `<div><i>${x[0]}</i><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`;
   B.keys = b => `<div class="bgrid keys">${b.items.map(x => `<div><i>${x[0]}</i><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>`;
-  // Real student projects: links only
-  B.projects = b => `<div class="plinks">${b.items.map(p => `<a href="${p.href}" target="_blank" rel="noopener"><span class="pl-i">🔗</span><span><b>${p.title}</b><small>${p.desc}</small></span><span class="pl-go">${U.openProject} ↗</span></a>`).join('')}</div>`;
+  // Real student projects: with a thumbnail of the game (p.img), or links only
+  B.projects = b => b.items.some(p => p.img)
+    ? `<div class="pthumbs">${b.items.map(p => `<a href="${p.href}" target="_blank" rel="noopener"><span class="pt-img"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><i>▶</i></span><span class="pt-t"><b>${p.title}</b>${p.desc ? `<small>${p.desc}</small>` : ''}<span class="pl-go">${U.openProject} ↗</span></span></a>`).join('')}</div>`
+    : `<div class="plinks">${b.items.map(p => `<a href="${p.href}" target="_blank" rel="noopener"><span class="pl-i">🔗</span><span><b>${p.title}</b><small>${p.desc}</small></span><span class="pl-go">${U.openProject} ↗</span></a>`).join('')}</div>`;
   // The course, lesson by lesson (tabs)
   const courseLessons = k => { const c = COURSES[k]; return [...c.lessons.map((l, i) => Object.assign({ n:'L' + (i + 1), label:fill(U.lessonN, { n:i + 1 }) }, l)), ...(c.bonus ? [Object.assign({ n:'+', label:U.bonus }, c.bonus)] : [])]; };
   B.timeline = b => { const L = courseLessons(b.c);
@@ -247,6 +269,9 @@
   }
   // Open the course in the BO (the ID of the region of this version)
   B.boLink = b => { const id = boId(b.c), c = COURSES[b.c];
+    // b.sim: the BO simulator opens in a full-screen window inside the training (✕ to close)
+    if (b.sim) return `<div class="bolink">${id ? `<button class="bigbtn" data-act="frameWin" data-src="${esc(fill(b.sim, { id }))}" data-title="${esc(c.name + ' · ' + id)}">${fill(b.btn || U.openBo, { name:c.name, id })} ⤢</button>` : `<span class="bigbtn off">${U.idSoon}</span>`}
+      <p class="small">${fill(U.boRegion, { id:id || '—', region:RN.name, badge:RN.badge })}</p>${b.note ? `<p class="small">${b.note}</p>` : ''}</div>`;
     return `<div class="bolink">${id ? `<a class="bigbtn" href="${boUrl(id)}" target="_blank" rel="noopener">${fill(U.openBo, { name:c.name, id })} ↗</a>` : `<span class="bigbtn off">${U.idSoon}</span>`}
       <p class="small">${fill(U.boRegion, { id:id || '—', region:RN.name, badge:RN.badge })}</p></div>`; };
   // Course IDs of the region, under the BO video
@@ -280,26 +305,35 @@
     const box = btn && btn.closest('.simbox'), nx = box && box.nextElementSibling;
     if (S.flags[b.flag] && nx) nx.scrollIntoView({ behavior:'smooth', block:'start' }); else if (box) box.scrollIntoView({ block:'center' });
   }
+  // A web page (the BO simulator) in a full-screen window: only a small ✕ on top, the page keeps the whole screen
+  function openFrameWin(src, title){
+    closeFrameWin(); document.body.classList.add('sw-on');
+    document.body.insertAdjacentHTML('beforeend', `<div class="framewin" id="frameWin"><iframe src="${esc(src)}" title="${esc(title || '')}" allow="autoplay; clipboard-write; fullscreen"></iframe><button class="fw-x" data-act="frameClose" title="${esc(U.close)}" aria-label="${esc(U.close)}">✕</button></div>`);
+  }
+  function closeFrameWin(){ const w = $('#frameWin'); if (!w) return; w.remove(); document.body.classList.remove('sw-on'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFrameWin(); });
   function simWinDone(f){
     if (!simOpen || simOpen.flag !== f) return;
     const st = $('#swSt'); if (st){ st.classList.add('on'); st.innerHTML = simOpen.winDone || U.winDone; }
     const x = $('.sw-x'); if (x) x.classList.add('go');
   }
-  // Module check: every question on one page, graded together. Wrong answers are marked, right answers are never shown.
+  // Module check: every question on one page. The tutor answers ALL the questions first, then checks.
+  // Only the score is shown: no answer is marked right or wrong, and the right answers are never shown.
+  // q.input: an open field (e.g. a video link): required, not graded.
   const cst = id => S.checks[id] = S.checks[id] || { ans:[], checked:false, score:0, pass:false, best:0 };
   const needsLocked = b => !S.dev && b.needs && !S.flags[b.needs];
+  const isGraded = q => !q.survey && !q.input;
+  const hasAns = (q, v) => q.input ? !!String(v || '').trim() : v != null;
   B.check = b => {
-    const st = cst(b.id), Q = b.questions, locked = needsLocked(b), n = Q.filter((q, i) => st.ans[i] != null).length;
-    const graded = Q.filter(q => !q.survey), right = Q.filter((q, i) => !q.survey && st.ans[i] === q.a).length;
+    const st = cst(b.id), Q = b.questions, locked = needsLocked(b), n = Q.filter((q, i) => hasAns(q, st.ans[i])).length;
+    const graded = Q.filter(isGraded), right = Q.filter((q, i) => isGraded(q) && st.ans[i] === q.a).length;
     return `<div class="pcheck${locked ? ' locked' : ''}" data-check="${b.id}"><div class="pc-h"><span>📝</span><div><h3>${b.title}</h3><p>${fill(b.intro, { pct:PASS })}</p></div></div>
       ${locked ? `<p class="lockmsg">${U.checkLocked}</p>` : ''}
-      ${Q.map((q, i) => `<div class="pq${b.sort ? ' sort' : ''}"><div class="qt">${b.sort ? '' : (i + 1) + '. '}${q.q}${q.survey ? ` <span class="stag">${U.surveyTag}</span>` : ''}</div><div class="opts">${(q.o || b.o).map((o, j) => {
-        let c = st.ans[i] === j ? 'sel' : '';
-        if (st.checked && st.ans[i] === j && !q.survey){ if (st.pass) c = 'ok'; else if (j !== q.a) c = 'ko'; }
-        return `<button class="${c}" data-act="pq" data-qi="${i}" data-oi="${j}" ${locked || st.checked ? 'disabled' : ''}>${o}</button>`; }).join('')}</div>
-        ${st.checked && !st.pass && !q.survey && st.ans[i] !== q.a ? `<div class="fb ko">${U.wrongMark}</div>` : ''}</div>`).join('')}
+      ${Q.map((q, i) => `<div class="pq${b.sort ? ' sort' : ''}${q.input ? ' pin' : ''}"><div class="qt">${b.sort ? '' : (i + 1) + '. '}${q.q}${q.survey ? ` <span class="stag">${U.surveyTag}</span>` : ''}</div>${q.input
+        ? `<input class="pq-in" type="url" data-act="pqin" data-qi="${i}" placeholder="${esc(q.ph || '')}" value="${esc(st.ans[i] || '')}" ${locked || st.checked ? 'disabled' : ''}>`
+        : `<div class="opts">${(q.o || b.o).map((o, j) => `<button class="${st.ans[i] === j ? 'sel' : ''}" data-act="pq" data-qi="${i}" data-oi="${j}" ${locked || st.checked ? 'disabled' : ''}>${o}</button>`).join('')}</div>`}</div>`).join('')}
       <div class="pc-foot">${st.checked
-        ? `<p class="pc-res ${st.pass ? 'ok' : 'ko'}">${fill(st.pass ? U.checkPass : (b.fail || U.checkFail), { right, total:graded.length })}</p>${st.pass ? '' : `<button class="bigbtn" data-act="pqreset">${U.retry}</button>`}`
+        ? `<p class="pc-res ${st.pass ? 'ok' : 'ko'}">${fill(st.pass ? U.checkPass : (b.fail || U.checkFail), { right, total:graded.length, pct:PASS })}</p>${st.pass ? '' : `<button class="bigbtn" data-act="pqreset">${U.retry}</button>`}`
         : `<button class="bigbtn" data-act="pqcheck" ${n < Q.length || locked ? 'disabled' : ''}>${U.checkAnswers}</button><span class="small">${fill(U.answered, { n, total:Q.length })}</span>`}</div></div>`;
   };
   const redrawCheck = id => { const el = $(`[data-check="${id}"]`); if (el) el.outerHTML = B.check(CHECKS[id]); };
@@ -333,7 +367,7 @@
     const payload = Object.assign({ survey:id, training:C.id, lang:C.lang || 'en', sent_at:new Date().toISOString() }, answers);
     S.survey[id] = payload; delete S.draft[id]; save();
     lms('survey', { survey:id, answers });
-    if (C.surveyUrl && !S.dev){ try { fetch(C.surveyUrl, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(payload) }).catch(() => {}); } catch(e){} }
+    if (C.surveyUrl && !S.dev && !REVIEW){ try { fetch(C.surveyUrl, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(payload) }).catch(() => {}); } catch(e){} }
     else console.info('[survey]', payload);
     if (id === 'start') render(); else { redrawSurvey(id); refreshNav(); }
   }
@@ -369,7 +403,7 @@
     const p = P[cur], n = P.length - 2;
     const prog = `<div class="prog"><i style="width:${nDone() / total() * 100}%"></i></div>`;
     if (p.type === 'intro'){ const I = C.intro;
-      return prog + `<div class="hero"><div><div class="k">${I.kicker}</div><h2>${I.title}</h2><p>${I.lead}</p><div class="meta">${I.meta.map(m => `<span>${m}</span>`).join('')}</div>
+      return prog + (REVIEW ? `<div class="callout warn"><span class="ce">👀</span><div><b>${U.reviewMode || 'Review mode'}</b> · ${U.reviewTip || ''}</div></div>` : '') + `<div class="hero"><div><div class="k">${I.kicker}</div><h2>${I.title}</h2><p>${I.lead}</p><div class="meta">${I.meta.map(m => `<span>${m}</span>`).join('')}</div>
         <div class="outcomes"><h3>${U.outcomesTitle}</h3><ul>${I.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></div></div>
         <div><h3 style="font-size:17px;margin-bottom:10px">${U.howTitle}</h3><div class="how">${SECS.map((s, i) => `<div><i class="h${i}">${U.secs[s][0]}</i><span>${U.secs[s][1]}<br><span class="small">${U.secs[s][2]}</span></span></div>`).join('')}</div>
         <p class="small" style="margin-top:12px">🔒 ${U.lockRule}</p></div></div>
@@ -507,6 +541,10 @@
       return; }
     const el = e.target.closest('[data-act]'); if (!el) return;
     const act = el.dataset.act;
+    if (act === 'railTg'){ setRail(!document.body.classList.contains('rail-off')); return; }
+    if (act === 'frameWin'){ openFrameWin(el.dataset.src, el.dataset.title); return; }
+    if (act === 'frameClose'){ closeFrameWin(); return; }
+    if (act === 'pqin') return;
     if (act === 'dev'){ e.preventDefault(); toggleDev(); return; }
     if (act === 'devAll'){ e.preventDefault(); if (!S.dev) return; STEPS.forEach(s => S.seen[s.id] = true); SIMS.forEach(b => S.flags[b.flag] = true);
       Object.keys(CHECKS).forEach(id => { const st = cst(id); st.pass = true; st.best = 100; });
@@ -528,9 +566,12 @@
     if (act === 'pq'){ const id = el.closest('[data-check]').dataset.check, st = cst(id); if (st.checked || needsLocked(CHECKS[id])) return;
       st.ans[+el.dataset.qi] = +el.dataset.oi; STORE.set(S); redrawCheck(id); return; }
     if (act === 'pqcheck'){ const id = el.closest('[data-check]').dataset.check, b = CHECKS[id], st = cst(id), Q = b.questions;
-      if (needsLocked(b) || Q.some((q, i) => st.ans[i] == null)) return;
-      const G = Q.filter(q => !q.survey), right = Q.filter((q, i) => !q.survey && st.ans[i] === q.a).length;
+      if (needsLocked(b) || Q.some((q, i) => !hasAns(q, st.ans[i]))) return;
+      const G = Q.filter(isGraded), right = Q.filter((q, i) => isGraded(q) && st.ans[i] === q.a).length;
       st.checked = true; st.score = Math.round(right * 100 / G.length); st.pass = !!(st.pass || st.score >= PASS); st.best = Math.max(st.best || 0, st.score);
+      // open answers (the tutor's video link) go to the LMS with the passed check, and are kept in S.links
+      if (st.pass){ const L = {}; Q.forEach((q, i) => { if (q.input) L[id + '.' + (i + 1)] = String(st.ans[i] || '').trim(); });
+        if (Object.keys(L).length){ S.links = Object.assign(S.links || {}, L); lms('answers', { check:id, answers:L }); } }
       save(); redrawCheck(id); refreshNav(); return; }
     if (act === 'pqreset'){ const id = el.closest('[data-check]').dataset.check, st = cst(id); st.ans = []; st.checked = false; STORE.set(S); redrawCheck(id); return; }
     // surveys
@@ -548,7 +589,12 @@
   });
   document.addEventListener('change', e => { const pk = e.target.closest('.bo-pick'); if (pk){ const f = pk.closest('.bo'); showCard(f, +f.dataset.l, +pk.value); return; }
     const t = e.target.closest('[data-tick]'); if (t){ S.ticks[t.dataset.tick] = t.checked; save(); refreshNav(); } });
-  document.addEventListener('input', e => { const t = e.target.closest('[data-svtext]'); if (t){ const id = t.closest('[data-survey]').dataset.survey; (S.draft[id] = S.draft[id] || {})[t.dataset.svtext] = t.value; STORE.set(S); } });
+  document.addEventListener('input', e => {
+    const pi = e.target.closest('.pq-in'); if (pi){ const box = pi.closest('[data-check]'), id = box.dataset.check, st = cst(id); if (st.checked) return;
+      st.ans[+pi.dataset.qi] = pi.value; STORE.set(S);
+      const Q = CHECKS[id].questions, n = Q.filter((q, i) => hasAns(q, st.ans[i])).length, btn = box.querySelector('[data-act="pqcheck"]'), sm = box.querySelector('.pc-foot .small');
+      if (btn) btn.disabled = n < Q.length || needsLocked(CHECKS[id]); if (sm) sm.textContent = fill(U.answered, { n, total:Q.length }); return; }
+    const t = e.target.closest('[data-svtext]'); if (t){ const id = t.closest('[data-survey]').dataset.survey; (S.draft[id] = S.draft[id] || {})[t.dataset.svtext] = t.value; STORE.set(S); } });
 
   window.addEventListener('hashchange', route);
   route();
